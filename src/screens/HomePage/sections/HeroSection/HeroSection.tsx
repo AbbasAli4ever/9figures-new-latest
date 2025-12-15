@@ -67,7 +67,7 @@ export const HeroSection = (): JSX.Element => {
           initial={{ opacity: 0, y: 20 }}
           animate={controls}
           transition={{ duration: 0.8 }}
-          className="text-[20px] sm:text-[42px] md:text-[54px] lg:text-[66px] font-bold text-[#c4c7d9] leading-[26px] sm:leading-[48px] md:leading-[60px] lg:leading-[72.6px] z-10"
+          className="text-[32px] sm:text-[42px] md:text-[54px] lg:text-[66px] font-bold text-[#c4c7d9] leading-[110%] z-10"
           style={{ fontFamily: "'Outfit', Helvetica" }}
         >
           No Magic, Only Data <br className="block sm:hidden"/> and Processes <br className="block sm:hidden"/>That{" "}
@@ -80,7 +80,7 @@ export const HeroSection = (): JSX.Element => {
           initial={{ opacity: 0, y: 20 }}
           animate={controls}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-center text-[#fffefe99] text-[14px] sm:text-[16px] md:text-[18px] lg:text-[20px] leading-[15px] sm:leading-[24px] md:leading-[26px] lg:leading-[28px] max-w-[270px] sm:max-w-[500px] md:max-w-[600px] lg:max-w-[682px]"
+          className="text-center text-[#fffefe99] text-[20px] sm:text-[16px] md:text-[18px] lg:text-[20px]  lg:leading-[28px] max-w-[270px] sm:max-w-[500px] md:max-w-[600px] lg:max-w-[682px]"
           style={{ fontFamily: "'Outfit', Helvetica" }}
         >
           Managing tens of millions of dollars of adspend lets us minimize your risks and develop unbeatable processes.

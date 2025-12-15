@@ -61,17 +61,17 @@ export const FeaturesSection = (): JSX.Element => {
         transition={{ duration: 1.2, ease: "easeOut" }}
       >
         <motion.h1
-          className="font-normal text-[#dfe5f9] text-[24px] lg:text-[44px] text-center [font-family:'Outfit',Helvetica] leading-[25px] sm:leading-0 lg:leading-[60px]"
+          className="font-bold  text-[#dfe5f9] text-[32px] lg:text-[66px] text-center [font-family:'Outfit',Helvetica] leading-[110%] sm:leading-0 lg:leading-[60px]"
           initial={{ y: 60, opacity: 0 }}
           animate={isInView ? { y: 0, opacity: 1 } : {}}
           transition={{ duration: 1.2, ease: "easeOut" }}
         >
           We Exist to Make.<br />
-          <span className="text-[#dfe5f9] font-medium text-[24px] lg:text-[66px]  font-[Outfit]">Your Metrics<span className="text-[#FFDD00] font-normal text-[24px] lg:text-[66px] italic font-[Playfair]">Vroom</span> </span>
+          <span className="text-[#dfe5f9]   font-[Outfit]">Your Metrics<span className="text-[#FFDD00] font-normal text-[24px] lg:text-[66px] italic font-[Playfair]">Vroom</span> </span>
         </motion.h1>
 
         <motion.p
-          className="max-w-[314px] lg:max-w-[682px] text-[10px] sm:text-[14px] lg:font-[20px]  text-[#fffefe99] text-center tracking-0 sm:tracking-[1.5px] leading-0 lg:leading-[1.5rem]"
+          className="max-w-[314px] lg:max-w-[682px] text-[20px] sm:text-[20px] font-light text-[#fffefe99] text-center tracking-0 sm:tracking-[1.5px] leading-[110%] lg:leading-[1.5rem]"
           initial={{ y: 40, opacity: 0 }}
           animate={isInView ? { y: 0, opacity: 1 } : {}}
           transition={{ duration: 1.2, ease: "easeOut", delay: 0.3 }}

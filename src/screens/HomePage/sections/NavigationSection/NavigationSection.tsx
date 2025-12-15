@@ -20,14 +20,14 @@ export const NavigationSection = (): JSX.Element => {
        style={{ background: "radial-gradient(circle, rgba(26,75,145,1) 0%, rgba(2,22,57,0) 70%)" }}>
   </div>
       <div
-        className="flex flex-col w-full max-w-[960px] text-center items-center gap-0 sm:gap-8 "
+        className="flex flex-col w-full max-w-[960px] px-2 text-center mx-auto items-center gap-0 sm:gap-8 "
         ref={ref}
       >
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={controls}
           transition={{ duration: 0.8 }}
-          className="text-[22px] md:text-[40px] lg:text-[66px] font-bold text-[#c4c7d9] leading-[25px] lg:leading-[72.6px] font-[Outfit]  "
+          className="text-[32px] md:text-[40px] lg:text-[66px] font-bold text-[#c4c7d9] leading-[110%]  font-[Outfit]  "
         >
           Having a Full-Stack
           <br />
@@ -35,7 +35,7 @@ export const NavigationSection = (): JSX.Element => {
             Creative
           </span>{" "}
            Team.. Without Any of <br />
-          <span className="text-[22px] md:text-[40px] lg:text-[66px] font-bold text-[#c4c7d9] leading-0 lg:leading-[72.6px]">
+          <span className="font-bold text-[#c4c7d9] ">
             the Downsides, just imagine
           </span>
         </motion.h1>
@@ -58,11 +58,11 @@ export const NavigationSection = (): JSX.Element => {
       px-0 py-4 sm:py-6
     "
             >
-              <div className="flex flex-col gap-3 sm:gap-4 ml-0 lg:ml-0 font-[Outfit] z-10">
+              <div className="flex flex-col text-center gap-3 sm:gap-4 ml-0 lg:ml-0 z-10">
                 <h2
                   className="
-          font-h4-CARD font-[number:var(--h4-CARD-font-weight)]
-          text-[17px]
+          font-h4-CARD ]
+          text-[20px]
           md:text-[30px]
           
           text-dart-contentc5c8da
@@ -80,14 +80,14 @@ export const NavigationSection = (): JSX.Element => {
 
                 <p
                   className="
-          font-p3 font-[number:var(--p3-font-weight)]
+          font-extralight
           text-dart-contentc5c8da
-          text-[14px]
+          text-[18px]
           md:text-[20px]
           lg:text-[length:var(--p3-font-size)]
           tracking-[var(--p3-letter-spacing)]
           leading-[var(--p3-line-height)]
-          [font-style:var(--p3-font-style)]
+         
         "
                 >
                   NineFigures test creatives, analyze performance, generate

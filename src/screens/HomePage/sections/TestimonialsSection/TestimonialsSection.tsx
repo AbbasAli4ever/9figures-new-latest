@@ -69,7 +69,7 @@ export const TestimonialsSection = (): JSX.Element => {
           initial={{ opacity: 0, y: 20 }}
           animate={controls}
           transition={{ duration: 0.8 }}
-          className=" text-[24px] lg:text-[66px] font-bold text-[#c4c7d9] leading-[25px] sm:leading-0 lg:leading-[72.6px] font-[Outfit]"
+          className=" text-[32px] lg:text-[66px] font-bold text-[#c4c7d9] leading-[110%] font-[Outfit]"
         >
           Why&nbsp;
           <span className=" italic font-normal text-[#ffdd00] font-[Playfair] ">

@@ -114,7 +114,7 @@ export const PricingSection = (): JSX.Element => {
         ></div>
         <motion.h2
           variants={headingVariant}
-          className="font-normal text-transparent text-[24px] sm:text-[32px] lg:text-[66px] text-center tracking-[0] leading-[1.1] lg:leading-[72.6px]"
+          className="font-bold text-transparent text-[32px] sm:text-[32px] lg:text-[66px] text-center tracking-[110%] "
         >
           <span className="font-[Playfair] font-normal italic text-[#ffdd00]">
             Success
@@ -123,7 +123,7 @@ export const PricingSection = (): JSX.Element => {
         </motion.h2>
         <motion.p
           variants={headingVariant}
-          className="w-full max-w-[682px] text-[10px] sm:text-[16px] lg:text-[20px] font-medium text-[#fffefe99] text-center leading-[1.5]"
+          className="w-full font-light max-w-[682px] text-[18px] sm:text-[16px] lg:text-[20px]  text-[#fffefe99] text-center"
         >
           We let results speak for themselves.
         </motion.p>

@@ -72,7 +72,7 @@ export const IntroSection = (): JSX.Element => {
       initial="hidden"
       animate="show"
       variants={staggerParent}
-      className="relative w-full h-[460px] sm:h-[875px] bg-[#0c112a] overflow-hidden"
+      className="relative w-full h-[700px] sm:h-[875px] bg-[#0c112a] overflow-hidden"
     >
       {/* ====================================================== */}
       {/* 🔥 INTRO SPLASH – ONLY SHOWS LOGO FOR 1 SECOND */}
@@ -162,73 +162,55 @@ export const IntroSection = (): JSX.Element => {
           {/* ====================================================== */}
           {/* 🔥 CENTER MAIN CONTENT (AFTER INTRO SPLASH) */}
           {/* ====================================================== */}
-          <motion.div
-            variants={staggerParent}
-            className="flex flex-col w-[1097px] items-center gap-[18px] lg:gap-[56px] mt-[10%] sm:mt-[0%] absolute xl:mt-[8%] 2xl:mt-[4%] left-[calc(50%-549px)]"
-          >
-            {/* Inline Logo Inside Main Section */}
-            {/* <motion.img
-              variants={fadeUp}
-              src="/9figures.png"
-              alt="9 Figures Logo"
-              className="w-[420px] md:w-[760px] lg:w-[340px] h-auto mb-4"
-            /> */}
+      <motion.div
+  variants={staggerParent}
+  className="absolute inset-0 flex flex-col items-center justify-center gap-[18px] lg:gap-[56px]"
+>
+  {/* Heading */}
+  <motion.h1
+    variants={fadeUp}
+    className="text-transparent text-[40px] md:text-[40px] font-[Outfit] lg:text-6xl text-center leading-[110%]"
+  >
+    <span className="font-bold text-[#dfe5f9b2] tracking-[-1.08px]">
+      Full-Stack Growth Partner
+    </span>
+    <span className="font-bold text-[#dfe5f9] tracking-[-1.08px]">
+      {" "}for <br /> eCom & DTC Brands, Helping <br />
+    </span>
+    <span className="font-[Playfair] font-semibold italic text-[#ffdd00] text-[24px] md:text-[40px] lg:text-[70px]">
+      scale
+    </span>
+    <span className="font-normal font-[Playfair] italic text-[#dfe5f9] text-[24px] lg:text-[70px]">
+      {" "}to 8
+    </span>
+    <span className="font-normal italic font-[Playfair] text-[#dfe5f9] text-xl">–</span>
+    <span className="font-normal italic text-[#dfe5f9] font-[Playfair] text-[24px] lg:text-[70px]">
+      9 figures
+    </span>
+  </motion.h1>
 
-            {/* Decoration Line */}
-            <motion.div variants={fadeUp}>
-              <img
-                className="w-[308px] h-px"
-                alt="Decoration"
-                src="/group-4-1.png"
-              />
-            </motion.div>
+  {/* Paragraph */}
+  <motion.p
+    variants={fadeUp}
+    className="text-dart-contente0e6fa font-[Outfit] text-[20px] md:text-[20px] lg:text-xl text-center px-4 lg:px-0 leading-[25px] sm:leading-[33px]"
+  >
+    Paid ads, scroll-stopping creatives, email, landing pages, and
+    proven strategy <br />
+    E-commerce growth delivered through clean, efficient, and
+    high-performing processes
+  </motion.p>
 
-            {/* Heading */}
-            <motion.h1
-              variants={fadeUp}
-              className="text-transparent text-[20px] md:text-[40px] font-[Outfit] lg:text-6xl text-center leading-[30px] sm:leading-[60px]"
-            >
-              <span className="font-bold text-[#dfe5f9b2] tracking-[-1.08px]">
-                Full-Stack Growth Partner
-              </span>
-              <span className="font-bold text-[#dfe5f9] tracking-[-1.08px]">
-                {" "}
-                for <br /> eCom & DTC Brands, Helping <br />
-              </span>
-              <span className=" font-[Playfair] font-semibold italic text-[#ffdd00] text-[24px] md:text-[40px] lg:text-[70px]">
-                scale
-              </span>
-              <span className="font-normal font-[Playfair] italic  text-[#dfe5f9] text-[24px] lg:text-[70px]">
-                {" "}
-                to 8
-              </span>
-              <span className="font-normal italic font-[Playfair] text-[#dfe5f9] text-xl">–</span>
-              <span className="font-normal italic text-[#dfe5f9] font-[Playfair] text-[24px] lg:text-[70px]">
-                9 figures
-              </span>
-            </motion.h1>
+  {/* Button */}
+  <motion.div variants={fadeUp}>
+    <Button className="font-[Outfit] w-[223px] h-[50px] bg-e-9c-9-8e rounded-lg shadow-[4px_4px_0px_#ffffff] hover:bg-e-9c-9-8e/90">
+      <span className="font-medium text-black text-[18px] lg:text-lg tracking-[-0.90px]">
+        Scale Up Call
+      </span>
+      <ArrowUpRightIcon className="w-5 h-5 ml-3 text-black" />
+    </Button>
+  </motion.div>
+</motion.div>
 
-            {/* Paragraph */}
-            <motion.p
-              variants={fadeUp}
-              className="text-dart-contente0e6fa font-[Outfit] text-[14px] md:text-[20px] lg:text-xl text-center w-[330px] md:w-[700px] lg:w-full px-4 lg:px-0 leading-[25px] sm:leading-[33px]"
-            >
-              Paid ads, scroll-stopping creatives, email, landing pages, and
-              proven strategy <br />
-              E-commerce growth delivered through clean, efficient,and
-              high-performing processes
-            </motion.p>
-
-            {/* Button */}
-            <motion.div variants={fadeUp}>
-              <Button className="font-[Outfit] w-[223px] h-[50px] bg-e-9c-9-8e rounded-lg shadow-[4px_4px_0px_#ffffff] hover:bg-e-9c-9-8e/90">
-                <span className="font-medium text-black text-lg tracking-[-0.90px]">
-                  Scale Up Call
-                </span>
-                <ArrowUpRightIcon className="w-5 h-5 ml-3 text-black" />
-              </Button>
-            </motion.div>
-          </motion.div>
         </>
       )}
     </motion.section>

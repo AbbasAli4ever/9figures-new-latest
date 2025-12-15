@@ -71,7 +71,7 @@ export const ServicesSection = (): JSX.Element => {
               src={testimonial.stars}
             />
 
-            <p className="font-[Outfit] font-normal text-[#E0E6FA] text-[14px] sm:text-[16px] tracking-[0] leading-[23.8px] mb-4">
+            <p className="font-light text-[#E0E6FA] text-[16px] sm:text-[16px] tracking-[0] leading-[23.8px] mb-4">
               {testimonial.text}
             </p>
           </CardContent>
