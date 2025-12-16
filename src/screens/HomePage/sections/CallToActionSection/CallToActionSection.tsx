@@ -1,5 +1,7 @@
+'use client'
+
 import React, { useRef, useEffect } from "react";
-import { Button } from "../../../../components/ui/button";
+import { Button } from "@/components/ui/button";
 import { motion, useAnimation, useInView } from "framer-motion";
 
 export const CallToActionSection = (): JSX.Element => {

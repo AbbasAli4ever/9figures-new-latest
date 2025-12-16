@@ -1,3 +1,5 @@
+'use client'
+
 // CardGrid.tsx
 import { motion } from "framer-motion";
 import HeroCard from "./hero-card";

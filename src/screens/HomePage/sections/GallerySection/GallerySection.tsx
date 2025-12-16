@@ -1,7 +1,13 @@
 "use client";
-import { useRef, useEffect, useState } from "react";
-import { StackedCard } from "../../../../components/ui/StackedCard";
+
+import { useRef, useEffect } from "react";
+import { StackedCard } from "@/components/ui/StackedCard";
 import { motion, useInView } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
 const galleryItems = [
   {
     id: 1,
@@ -51,155 +57,160 @@ const galleryItems = [
 
 export const GallerySection = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  
-  const [isSticky, setIsSticky] = useState(false);
-  const [hasFinished, setHasFinished] = useState(false);
-  const [isHeadingInView, setIsHeadingInView] = useState(false);
-const headingRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(headingRef, { once: true });
+  const headingRef = useRef<HTMLDivElement>(null);
+  const h2Ref = useRef<HTMLHeadingElement>(null);
+
+  const cardsContainerRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<HTMLDivElement[]>([]);
+
+  const isHeadingInView = useInView(headingRef, { once: true });
+
+  /* ================= HEADING ANIMATION ================= */
   useEffect(() => {
-    if (!sectionRef.current) return;
+    if (!sectionRef.current || !h2Ref.current) return;
 
-    let ticking = false;
+    const ctx = gsap.context(() => {
+      const words = gsap.utils.toArray<HTMLElement>(
+        h2Ref.current!.querySelectorAll(".word")
+      );
 
-    const handleScroll = () => {
-      if (!sectionRef.current) return;
+      gsap.set(words, { y: 80, opacity: 0 });
 
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const el = sectionRef.current;
-          if (!el) return;
+      gsap.to(words, {
+        y: 0,
+        opacity: 1,
+        duration: 0.9,
+        ease: "power3.out",
+        stagger: 0.12,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 75%",
+          once: true,
+        },
+      });
+    }, sectionRef);
 
-          const rect = el.getBoundingClientRect();
-          const windowHeight = window.innerHeight;
-          const totalScroll = el.offsetHeight - windowHeight;
-
-          if (totalScroll <= 0) {
-            setScrollProgress(0);
-            ticking = false;
-            return;
-          }
-
-          const progress = Math.min(Math.max(-rect.top / totalScroll, 0), 1);
-
-          setScrollProgress(progress);
-          ticking = false;
-        });
-
-        ticking = true;
-      }
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => ctx.revert();
   }, []);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!sectionRef.current) return;
+  /* ================= STACKED CARDS SCROLL ================= */
+useEffect(() => {
+  const container = cardsContainerRef.current;
+  const cards = cardRefs.current;
 
-      const rect = sectionRef.current.getBoundingClientRect();
-      const sectionTop = rect.top;
-      const sectionBottom = rect.bottom;
-      const windowHeight = window.innerHeight;
+  if (!container || cards.length === 0) return;
 
-      // Check if heading is in view
-      if (headingRef.current) {
-        const headingRect = headingRef.current.getBoundingClientRect();
-        setIsHeadingInView(headingRect.top < windowHeight * 0.8);
-      }
+  const isDesktop = window.innerWidth > 768;
 
-      // Section should be sticky when it reaches the top
-      if (sectionTop <= 0 && sectionBottom > windowHeight) {
-        setIsSticky(true);
-        setHasFinished(false);
-      }
-      // Section has finished, cards should stay at final position
-      else if (sectionBottom <= windowHeight) {
-        setIsSticky(false);
-        setHasFinished(true);
-      }
-      // Section hasn't reached sticky position yet
-      else {
-        setIsSticky(false);
-        setHasFinished(false);
-      }
-    };
+  // Initial stacked state
+  cards.forEach((card, i) => {
+    gsap.set(card, {
+      yPercent: i * 110,
+      scale: 1 - i * 0.04,
+      opacity: i === 0 ? 1 : 0.4,
+      zIndex: cards.length - i,
+    });
+  });
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: container,
+      start: "top top",
+      end: `+=${cards.length * window.innerHeight}`,
+      scrub: true,
+      pin: true,
+      anticipatePin: 1,
+    },
+  });
 
+  cards.forEach((card, i) => {
+    if (i === 0) return;
+
+    tl.to(
+      card,
+      {
+        yPercent: isDesktop ? i * 10 : 0,
+        scale: 1,
+        opacity: 1,
+        zIndex: cards.length + i,
+        ease: "power2.out",
+        duration: 1,
+      },
+      i
+    );
+
+    // 👇 Fade + scale down previous cards
+    tl.to(
+      cards.slice(0, i),
+      {
+        opacity: 0.35,
+        scale: 1 - i * 0.04,
+        ease: "power2.out",
+        duration: 1,
+      },
+      i
+    );
+  });
+
+  return () => {
+    ScrollTrigger.getAll().forEach((t) => t.kill());
+  };
+}, []);
+
+
+  /* ================= JSX ================= */
   return (
     <section
       ref={sectionRef}
       className="relative w-full -mt-[120px] sm:mt-[100px]"
-      style={{ height: `${(galleryItems.length + 1) * 100}vh` }}
     >
+      {/* ===== Heading ===== */}
       <div
-      ref={headingRef}
-      className="absolute top-[200px] sm:top-[-183px] left-0 right-0 flex justify-center px-4 z-10"
-    >
-      <div className="flex flex-col w-full max-w-[340px] sm:max-w-[500px] md:max-w-[600px] lg:max-w-[672px] items-center gap-3 sm:gap-4">
-        <motion.h2
-          className="self-stretch font-bold text-transparent text-[32px] lg:text-[66px] text-center tracking-[0] leading-[110%]"
-          style={{ fontFamily: "'Outfit', Helvetica" }}
-          initial={{ y: 60, opacity: 0 }}
-          animate={isInView ? { y: 0, opacity: 1 } : {}}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-        >
-          <span className="font-bold text-white">Full </span>
-          <span
-            className="font-semibold italic text-[#ffdd00]"
-            style={{ fontFamily: "'Playfair Display', Helvetica" }}
-          >
-            Circle <br className="hidden sm:block" />
-          </span>
-          <span className="font-bold text-white"> Performance</span>
-        </motion.h2>
-
-        <motion.p
-          className="self-stretch font-normal text-[#fffefe99] text-[20px]  lg:text-[20px] text-center leading-[20px] sm:leading-[24px] md:leading-[26px] lg:leading-[28px]"
-          style={{ fontFamily: "'Outfit', Helvetica" }}
-          initial={{ y: 40, opacity: 0 }}
-          animate={isInView ? { y: 0, opacity: 1 } : {}}
-          transition={{ duration: 1.2, ease: "easeOut", delay: 0.3 }}
-        >
-          From creatives to emails.
-        </motion.p>
-      </div>
-    </div>
-
-      {/* Cards Section */}
-      <div
-        className={`${
-          isSticky
-            ? "fixed top-0 left-0"
-            : hasFinished
-            ? "absolute bottom-0 left-0"
-            : "absolute top-0 left-0"
-        } w-full h-screen flex items-center justify-center`}
+        ref={headingRef}
+        className="relative top-[200px] sm:top-[100px]
+        flex justify-center px-4 z-10 mb-[180px]"
       >
-        <div className="w-full max-w-[1400px] px-4 md:px-8 lg:px-12">
-          <section>
-            {galleryItems.map((item, index) => (
-              <StackedCard
-                key={item.id}
-                item={item}
-                index={index}
-                total={galleryItems.length}
-                progress={scrollProgress}
-                hasFinished={hasFinished}
-              />
-            ))}
-          </section>
+        <div className="flex flex-col items-center max-w-[672px] gap-4">
+          <h2
+            ref={h2Ref}
+            className="font-bold text-[32px] lg:text-[66px]
+            text-center leading-[110%]"
+            style={{ fontFamily: "'Outfit', Helvetica" }}
+          >
+            <span className="word text-white mr-2">Full</span>
+            <span
+              className="word italic font-semibold text-[#ffdd00] mr-2"
+              style={{ fontFamily: "'Playfair Display', Helvetica" }}
+            >
+              Circle
+            </span>
+            <span className="word text-white">Performance</span>
+          </h2>
+
+          <motion.p
+            className="text-[#fffefe99] text-[20px] text-center"
+            initial={{ y: 40, opacity: 0 }}
+            animate={isHeadingInView ? { y: 0, opacity: 1 } : {}}
+            transition={{ duration: 1.2, delay: 0.3 }}
+          >
+            From creatives to emails.
+          </motion.p>
         </div>
+      </div>
+
+      {/* ===== Cards Section ===== */}
+      <div ref={cardsContainerRef} className="relative min-h-screen">
+        {galleryItems.map((item, index) => (
+          <div
+            key={item.id}
+            ref={(el) => {
+              if (el) cardRefs.current[index] = el;
+            }}
+            className="absolute top-0 left-0 w-full flex justify-center px-4"
+          >
+            <StackedCard item={item} />
+          </div>
+        ))}
       </div>
     </section>
   );

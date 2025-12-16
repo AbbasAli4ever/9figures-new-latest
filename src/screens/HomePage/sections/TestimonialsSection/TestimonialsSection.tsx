@@ -1,7 +1,12 @@
-import React, { useEffect, useRef } from "react";
-import { Card, CardContent } from "../../../../components/ui/card";
-import { motion, useAnimation, useInView } from "framer-motion";
+'use client'
 
+import React, { useEffect, useRef } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { motion, useAnimation, useInView } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 const testimonialCards = [
   {
     icon: "/spend.svg",
@@ -45,11 +50,40 @@ export const TestimonialsSection = (): JSX.Element => {
   const ref = useRef<HTMLDivElement>(null);
   const controls = useAnimation();
   const isInView = useInView(ref, { once: true, margin: "-100px 0px" });
+const h1Ref = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (isInView) controls.start({ opacity: 1, y: 0 });
     else controls.start({ opacity: 0, y: 20 });
   }, [isInView, controls]);
+useEffect(() => {
+  if (!ref.current || !h1Ref.current) return;
+
+  const ctx = gsap.context(() => {
+    const words = gsap.utils.toArray<HTMLElement>(
+      h1Ref.current!.querySelectorAll(".word")
+    );
+
+    gsap.set(words, { y: 60, opacity: 0 });
+
+    gsap.to(words, {
+      y: 0,
+      opacity: 1,
+      duration: 1,
+      ease: "power3.out",
+      stagger: 0.12,
+      scrollTrigger: {
+        trigger: ref.current, // or h1Ref.current
+        start: "top 80%",
+        toggleActions: "play none none none",
+        once: true,
+      },
+    });
+  }, ref);
+
+  ScrollTrigger.refresh();
+  return () => ctx.revert();
+}, []);
 
   return (
     <section className="flex flex-col w-full relative z-10 items-center gap-4 sm:gap-12 px-0 py-0 sm:py-[60px] lg:py-[150px]">
@@ -65,19 +99,24 @@ export const TestimonialsSection = (): JSX.Element => {
         ref={ref}
         className="flex flex-col w-[300px] lg:w-full max-w-[926px] items-center justify-center gap-4 relative text-center"
       >
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={controls}
-          transition={{ duration: 0.8 }}
-          className=" text-[32px] lg:text-[66px] font-bold text-[#c4c7d9] leading-[110%] font-[Outfit]"
-        >
-          Why&nbsp;
-          <span className=" italic font-normal text-[#ffdd00] font-[Playfair] ">
-            9Figures
-          </span>
-          &nbsp;Would Be the
-          <span className="font-semibold  text-[#c4c7d9]"> Perfect Fit</span>
-        </motion.h1>
+       <h1
+  ref={h1Ref}
+  className="text-[32px] lg:text-[66px] font-bold text-[#c4c7d9] leading-[110%] font-[Outfit]"
+>
+  <span className="inline-block overflow-hidden">
+    <span className="word inline-block mr-1">Why</span>
+    <span className="word inline-block italic font-normal text-[#ffdd00] font-[Playfair] mr-1">
+      9Figures
+    </span>
+    <span className="word inline-block mr-1">Would</span>
+    <span className="word inline-block mr-1">Be</span>
+    <span className="word inline-block mr-1">the</span>
+    <span className="word inline-block font-semibold text-[#c4c7d9]">
+      Perfect Fit
+    </span>
+  </span>
+</h1>
+
       </div>
 
       <div className="flex flex-col items-center justify-center gap-8 px-4 sm:px-[100px] py-0 w-full max-w-[1296px]">

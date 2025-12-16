@@ -1,3 +1,5 @@
+'use client'
+
 // HeroCard.tsx
 import { motion } from "framer-motion";
 

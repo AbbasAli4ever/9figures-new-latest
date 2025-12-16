@@ -2,6 +2,9 @@
 
 import React, { useRef, useEffect } from "react";
 import { motion, useAnimation, useInView } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+gsap.registerPlugin(ScrollTrigger);
 
 const heroCards = [
   {
@@ -44,7 +47,39 @@ const heroImages = [
 export const HeroSection = (): JSX.Element => {
   const ref = useRef<HTMLDivElement>(null);
   const controls = useAnimation();
+  const h1Ref2 = useRef<HTMLHeadingElement>(null);
+const sectionRef = useRef<HTMLDivElement>(null);
+
   const isInView = useInView(ref, { once: true, margin: "-100px 0px" });
+useEffect(() => {
+  if (!sectionRef.current || !h1Ref2.current) return;
+
+  const ctx = gsap.context(() => {
+    const words = gsap.utils.toArray<HTMLElement>(
+      h1Ref2.current!.querySelectorAll(".word")
+    );
+
+    // start hidden
+    gsap.set(words, { y: 80, opacity: 0 });
+
+    gsap.to(words, {
+      y: 0,
+      opacity: 1,
+      duration: 0.9,
+      ease: "power3.out",
+      stagger: 0.12,
+      scrollTrigger: {
+        trigger: sectionRef.current, // animate when section enters view
+        start: "top 75%",
+        toggleActions: "play none none none",
+        once: true,
+      },
+    });
+  }, sectionRef);
+
+  ScrollTrigger.refresh();
+  return () => ctx.revert();
+}, []);
 
   useEffect(() => {
     if (isInView) controls.start({ opacity: 1, y: 0 });
@@ -52,9 +87,9 @@ export const HeroSection = (): JSX.Element => {
   }, [isInView, controls]);
 
   return (
-    <section className="flex flex-col w-full mt-[-230px] sm:mt-0 items-center gap-4 sm:gap-10 md:gap-12 px-0 sm:px-6 md:px-8 py-0 sm:py-20 md:py-[150px] relative">
+    <section ref={sectionRef} className="flex flex-col w-full mt-[-230px] sm:mt-0 items-center gap-4 sm:gap-10 md:gap-12 px-0 sm:px-6 md:px-8 py-0 sm:py-20 md:py-[150px] relative">
       {/* Heading */}
-      <div ref={ref} className="flex flex-col w-full max-w-[340px] sm:max-w-[600px] md:max-w-[800px] lg:max-w-[926px] items-center justify-center gap-3 sm:gap-4 relative text-center">
+      <div ref={ref}   className="flex flex-col w-full max-w-[340px] sm:max-w-[600px] md:max-w-[800px] lg:max-w-[926px] items-center justify-center gap-3 sm:gap-4 relative text-center">
 
 
   <div className="absolute left-[-160px] top-18 h-[400px] w-[600px] blur-[100px] -z-999"
@@ -63,19 +98,31 @@ export const HeroSection = (): JSX.Element => {
 
 
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={controls}
-          transition={{ duration: 0.8 }}
-          className="text-[32px] sm:text-[42px] md:text-[54px] lg:text-[66px] font-bold text-[#c4c7d9] leading-[110%] z-10"
-          style={{ fontFamily: "'Outfit', Helvetica" }}
-        >
-          No Magic, Only Data <br className="block sm:hidden"/> and Processes <br className="block sm:hidden"/>That{" "}
-          <span className="font-semibold italic text-[#ffdd00]" style={{ fontFamily: "'Playfair Display', Helvetica" }}>
-            Scaled
-          </span>{" "}
-          Brands Like <br className="block sm:hidden"/>Yours
-        </motion.h1>
+     <h1
+  ref={h1Ref2}
+  className="text-[32px] sm:text-[42px] md:text-[54px] lg:text-[66px] font-bold text-[#c4c7d9] leading-[110%] z-10"
+  style={{ fontFamily: "'Outfit', Helvetica" }}
+>
+  <span className="inline-block overflow-hidden">
+    <span className="word inline-block mr-2">No</span>
+    <span className="word inline-block mr-2">Magic,</span>
+    <span className="word inline-block mr-2">Only</span>
+    <span className="word inline-block mr-2">Data</span>
+    <br className="block sm:hidden" />
+    <span className="word inline-block mr-2">and</span>
+    <span className="word inline-block mr-2">Processes</span>
+    <br className="block sm:hidden" />
+    <span className="word inline-block mr-2">That</span>
+    <span className="word inline-block mr-2 font-semibold italic text-[#ffdd00]" style={{ fontFamily: "'Playfair Display', Helvetica" }}>
+      Scaled
+    </span>
+    <span className="word inline-block mr-2">Brands</span>
+    <span className="word inline-block mr-2">Like</span>
+    <br className="block sm:hidden" />
+    <span className="word inline-block mr-2">Yours</span>
+  </span>
+</h1>
+
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={controls}

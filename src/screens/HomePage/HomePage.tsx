@@ -1,5 +1,7 @@
-import React, { useRef } from "react";
-import { Header } from "../../components/Header";
+'use client'
+
+import React from "react";
+import { Header } from "@/components/Header";
 import { CallToActionSection } from "./sections/CallToActionSection";
 import { FeaturesSection } from "./sections/FeaturesSection";
 import { FooterSection } from "./sections/FooterSection";
@@ -10,11 +12,10 @@ import { NavigationSection } from "./sections/NavigationSection";
 import { PricingSection } from "./sections/PricingSection";
 import { ServicesSection } from "./sections/ServicesSection";
 import { TestimonialsSection } from "./sections/TestimonialsSection";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { CardGrid } from "./sections/card-grid";
 
 export const HomePage = (): JSX.Element => {
-  const ref = useRef<HTMLDivElement>(null);
 
 
   return (
