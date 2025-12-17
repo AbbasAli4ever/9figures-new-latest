@@ -87,7 +87,13 @@ export const IntroSection = () => {
       initial="hidden"
       animate="show"
       variants={staggerParent}
-      className="relative w-full h-[700px] sm:h-[875px] bg-[#0c112a] overflow-hidden"
+    className="
+  relative w-full 
+  min-h-[100svh] lg:min-h-screen 
+  bg-[#0c112a] 
+  overflow-hidden
+  flex items-center justify-center
+"
     >
       {/* ====================================================== */}
       {/* 🔥 INTRO SPLASH – ONLY SHOWS LOGO FOR 1 SECOND */}
@@ -141,7 +147,12 @@ export const IntroSection = () => {
 
           {/* BACKGROUND MASK */}
           <img
-            className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[500px] sm:h-[1024px]"
+           className="
+  absolute bottom-0 left-1/2 -translate-x-1/2 
+  w-full 
+  h-[50vh] sm:h-[70vh] lg:h-[80vh]
+"
+
             alt="Mask group"
             src="/mask-group.png"
           />
@@ -186,13 +197,20 @@ export const IntroSection = () => {
 
           {/* ====================================================== */}
           {/* 🔥 CENTER MAIN CONTENT (AFTER INTRO SPLASH) */}
-          {/* ====================================================== */}
-        <motion.div
+<motion.div
   initial="hidden"
   animate="show"
   variants={staggerParent}
-  className="absolute inset-0 z-[50] flex flex-col items-center justify-center gap-[18px] lg:gap-[56px]"
+  className="
+    relative z-[50]
+    flex flex-col items-center justify-center
+    gap-6 lg:gap-14
+    px-4 sm:px-6 lg:px-0
+    py-24 sm:py-28 lg:py-0
+    text-center
+  "
 >
+
             {/* Heading */}
             <motion.h1
               variants={fadeUp}

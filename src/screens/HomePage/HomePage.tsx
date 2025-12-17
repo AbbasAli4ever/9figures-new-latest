@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import React from "react";
 import { Header } from "@/components/Header";
@@ -16,28 +16,20 @@ import { motion } from "framer-motion";
 import { CardGrid } from "./sections/card-grid";
 
 export const HomePage = (): JSX.Element => {
-
-
   return (
     <div className="bg-[#0c112a] overflow-hidden w-full flex items-center justify-center relative">
-      
       <Header />
 
       <main className="flex flex-col w-full items-center relative pt-20">
         <IntroSection />
-      
-          <div className="flex justify-center w-full bg-[linear-gradient(180deg,rgba(2,22,57,1)_0%,rgba(22,73,123,1)_50%,rgba(15,34,70,1)_91%,rgba(14,28,59,1)_94%,rgba(12,17,42,1)_100%)] pb-[120px]">
 
-        
+        <div className="flex justify-center w-full bg-[linear-gradient(180deg,rgba(2,22,57,1)_0%,rgba(22,73,123,1)_50%,rgba(15,34,70,1)_91%,rgba(14,28,59,1)_94%,rgba(12,17,42,1)_100%)] py-[100px]">
           <section className="flex flex-col items-center justify-center gap-12 lg:px-14 relative self-stretch w-[1440px] ">
-          
             <img
               className="absolute left-[-45px] right-auto sm:left-auto sm:right-[-100px] bottom-[-100px] sm:bottom-[-100px] md:bottom-[-39px] md:right-[543px]  lg:top-[91px] lg:right-[15px] xl:right-[1px] w-[180px] h-[220px] lg:w-[269px] lg:h-[327px]"
               alt="Element illustration blue"
               src="/3d-illustration-blue-shape-fantastic-shape-simple-geometric-shap.png"
             />
-
-          
 
             <div className="relative self-stretch w-full h-[20px] sm:h-[73px] px-20" />
             {/* WRAPPER TO ENABLE STAGGER ON SCROLL */}
@@ -89,10 +81,9 @@ export const HomePage = (): JSX.Element => {
               src="/3d-illustration-blue-shape-fantastic-shape-simple-geometric-shap-1.png"
               alt="3d illustration"
             />
-            
           </section>
-  </div>
-    <div className="w-full max-w-[1440px] ">
+        </div>
+        <div className="w-full max-w-[1440px] ">
           <FeaturesSection />
 
           <div className="relative self-stretch w-full h-0 sm:h-[150px]" />
@@ -110,15 +101,11 @@ export const HomePage = (): JSX.Element => {
           <ServicesSection />
 
           <TestimonialsSection />
-
         </div>
 
-          <CallToActionSection />
-  <FooterSection />
-        
+        <CallToActionSection />
+        <FooterSection />
       </main>
-
-    
     </div>
   );
 };

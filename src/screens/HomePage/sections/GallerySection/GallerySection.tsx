@@ -105,7 +105,7 @@ useEffect(() => {
   // Initial stacked state
   cards.forEach((card, i) => {
     gsap.set(card, {
-      yPercent: i * 110,
+         yPercent: i * 65, 
       scale: 1 - i * 0.04,
       opacity: i === 0 ? 1 : 0.4,
       zIndex: cards.length - i,
@@ -129,7 +129,7 @@ useEffect(() => {
     tl.to(
       card,
       {
-        yPercent: isDesktop ? i * 10 : 0,
+        yPercent: isDesktop ? i * 6 : 0, 
         scale: 1,
         opacity: 1,
         zIndex: cards.length + i,
@@ -143,7 +143,7 @@ useEffect(() => {
     tl.to(
       cards.slice(0, i),
       {
-        opacity: 0.35,
+        opacity: 0.06,
         scale: 1 - i * 0.04,
         ease: "power2.out",
         duration: 1,

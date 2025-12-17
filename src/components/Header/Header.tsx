@@ -2,12 +2,12 @@
 
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
-
+ 
 const navigationLinks = [
   { label: "Home", href: "#" },
   { label: "Best Sellers", href: "#" },
-  { label: "Done for you", href: "#" },
-  { label: "Case Studies", href: "#" },
+  { label: "Done for you", href: "#Done-for-you" },
+  { label: "Case Studies", href: "#case-studies" },
   { label: "Creative Portfolio", href: "#" },
 ];
 

@@ -86,7 +86,7 @@ useEffect(() => {
 }, []);
 
   return (
-    <section className="flex flex-col w-full relative z-10 items-center gap-4 sm:gap-12 px-0 py-0 sm:py-[60px] lg:py-[150px]">
+    <section className="flex flex-col w-full relative z-10 items-center gap-4 sm:gap-12 px-0 py-0  lgpy-[150px]">
        <div
           className="absolute block sm:hidden right-[100px] bottom-[100px] rotate-45 h-[1000px] w-[400px] blur-[200px] -z-999"
           style={{

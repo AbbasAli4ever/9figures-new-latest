@@ -153,7 +153,7 @@ useEffect(() => {
   return (
     <section
       ref={sectionRef}
-      className="flex flex-col items-center gap-4 sm:gap-14  pb-[20px] lg:py-[150px] w-full px-6"
+      className="flex flex-col items-center gap-4 sm:gap-14  py-[160px] w-full px-6"
     >
       <div className="absolute hidden sm:block -right-[200px]   h-[400px] w-[400px] bg-[#1A4B91] blur-[100px] "></div>
 

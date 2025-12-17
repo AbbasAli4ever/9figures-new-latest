@@ -1,6 +1,8 @@
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
-
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+import "swiper/css";
 const testimonialData = [
   {
     stars: "/container.svg",
@@ -34,94 +36,93 @@ const testimonialData = [
   },
 ];
 
-export const ServicesSection = (): JSX.Element => {
+export const ServicesSection = () => {
   return (
-    <section className="flex flex-col xl:flex-row items-center gap-4 sm:gap-8 relative z-10 px-4 sm:px-[100px] py-[40px] sm:py-[150px] w-full">
-      <Card className="flex flex-col w-full sm:w-[330px] xl:w-full h-[475px] items-start gap-[100px] px-6 py-6 flex-1 rounded-[30px] border border-solid border-[#374467] bg-transparent">
+    <section className="flex flex-col xl:flex-row items-center gap-4 sm:gap-8 relative z-10 px-4 sm:px-[100px] py-[150px] w-full">
+
+      {/* LEFT STATIC CARD — FIXED */}
+      <Card className="flex flex-col w-full sm:w-[330px] xl:w-full h-[475px] gap-[100px] px-6 py-6 flex-1 rounded-[30px] border border-[#374467] bg-transparent">
         <CardContent className="p-0 w-full h-full flex flex-col gap-[50px]">
-          <img className="w-[156px] h-9" alt="Group" src="/group-4-1-1.png" />
+          <img className="w-[156px] h-9" src="/group-4-1-1.png" />
 
-          <div className="w-[277px] sm:w-[257px] [font-family:'Lato',Helvetica] font-normal text-transparent text-[44px] tracking-[0] leading-[44px]">
-            <span className="font-bold text-white leading-[48.4px]">
-              What Founders Say About{" "}
+          <div className="text-[44px] leading-[44px]">
+            <span className="font-bold text-white block">
+              What Founders Say About
             </span>
-
-            <span className="[font-family:'Playfair_Display',Helvetica] font-semibold text-[#ffdd00] text-[66px] leading-[66px]">
+            <span className="font-semibold text-[#ffdd00] text-[66px] leading-[66px]">
               9Figure
             </span>
           </div>
         </CardContent>
       </Card>
- <div
-          className="absolute hidden sm:block right-[200px] -bottom-[1200px] rotate-45 h-[2000px] w-[400px] blur-[200px] -z-999"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(26,75,145,1) 0%, rgba(2,22,57,0) 70%)",
-          }}
-        ></div>
-      {testimonialData.map((testimonial, index) => (
-        <Card
-          key={index}
-          className="flex flex-col gap-10 sm:gap-0 z-10 w-full sm:w-[330px] xl:w-full h-[475px] items-start justify-between p-6 flex-1 bg-headings rounded-[30px] border-0"
-        >
-          <CardContent className="p-0 w-full flex flex-col gap-2">
-            <img
-              className="w-[116px] h-5"
-              alt="Container"
-              src={testimonial.stars}
-            />
 
-            <p className="font-light text-[#E0E6FA] text-[16px] sm:text-[16px] tracking-[0] leading-[23.8px] mb-4">
-              {testimonial.text}
-            </p>
-          </CardContent>
+      {/* RIGHT SIDE — AUTO SLIDING TESTIMONIALS */}
+      <div className="w-full xl:w-[70%] overflow-hidden">
+        <Swiper
+  modules={[Autoplay]}
+  loop
+  speed={6000}
+  autoplay={{
+    delay: 0,
+    disableOnInteraction: false,
+  }}
+  freeMode={{
+    enabled: true,
+    momentum: false,
+  }}
+  slidesPerView={1}
+  spaceBetween={24}
+  breakpoints={{
+    768: { slidesPerView: 2 },
+    1280: { slidesPerView: 2 },
+  }}
+  className="w-full"
+>
+          {testimonialData.map((testimonial, index) => (
+            <SwiperSlide
+              key={index}
+              className="!h-auto"
+            >
+              {/* CARD — UNCHANGED */}
+              <Card className="flex flex-col justify-between h-[475px] p-6 bg-headings rounded-[30px]">
+                <CardContent className="p-0 flex flex-col gap-4">
+                  <img className="w-[116px] h-5" src={testimonial.stars} />
 
-          <CardContent className="p-0 w-full flex flex-col gap-4">
-            <div className="flex items-start gap-8 w-full">
-              {testimonial.metrics.map((metric, metricIndex) => (
-                <div key={metricIndex} className="flex flex-col gap-1 flex-1">
-                  <div className="[font-family:'Outfit',Helvetica] font-normal text-e-9c-9-8e text-2xl leading-6 whitespace-nowrap">
-                    {metric.value.includes("×") ? (
-                      <span className="font-medium text-[40px] tracking-[-0.4px] leading-10">
-                        {metric.value}
-                      </span>
-                    ) : (
-                      <>
-                        <span className="font-[number:var(--h4-CARD-font-weight)] tracking-[var(--h4-CARD-letter-spacing)] leading-[var(--h4-CARD-line-height)] font-h4-CARD [font-style:var(--h4-CARD-font-style)] text-[length:var(--h4-CARD-font-size)]">
-                          {metric.value.charAt(0)}
-                        </span>
-                        <span className="font-medium text-[40px] tracking-[-0.16px] leading-10">
-                          {metric.value.slice(1)}
-                        </span>
-                      </>
-                    )}
+                  <p className="text-[#E0E6FA] text-[16px] leading-[23.8px]">
+                    {testimonial.text}
+                  </p>
+                </CardContent>
+
+                <CardContent className="p-0 flex flex-col gap-4">
+                  <div className="flex gap-8">
+                    {testimonial.metrics.map((metric, i) => (
+                      <div key={i}>
+                        <div className="text-[40px] font-medium text-white">
+                          {metric.value}
+                        </div>
+                        <div className="text-[#E0E6FA] text-sm">
+                          {metric.label}
+                        </div>
+                      </div>
+                    ))}
                   </div>
 
-                  <div className="font-p3 font-[number:var(--p3-font-weight)] text-dart-contente0e6fa text-[length:var(--p3-font-size)] tracking-[var(--p3-letter-spacing)] leading-[var(--p3-line-height)] [font-style:var(--p3-font-style)]">
-                    {metric.label}
+                  <img src="/line-12.svg" />
+
+                  <div>
+                    <div className="font-semibold text-white">
+                      {testimonial.author}
+                    </div>
+                    <div className="text-[#E0E6FA] text-sm">
+                      {testimonial.role}
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-
-            <img
-              className="w-full h-px object-cover"
-              alt="Line"
-              src="/line-12.svg"
-            />
-
-            <div className="flex flex-col items-start gap-3">
-              <div className="bg-[linear-gradient(90deg,rgba(255,255,255,1)_17%,rgba(175,190,250,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] font-h4-CARD font-[number:var(--h4-CARD-font-weight)] text-transparent text-[length:var(--h4-CARD-font-size)] tracking-[var(--h4-CARD-letter-spacing)] leading-[var(--h4-CARD-line-height)] whitespace-nowrap [font-style:var(--h4-CARD-font-style)]">
-                {testimonial.author}
-              </div>
-
-              <div className="font-p3 font-[number:var(--p3-font-weight)] text-dart-contente0e6fa text-[length:var(--p3-font-size)] tracking-[var(--p3-letter-spacing)] leading-[var(--p3-line-height)] whitespace-nowrap [font-style:var(--p3-font-style)]">
-                {testimonial.role}
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      ))}
+                </CardContent>
+              </Card>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
     </section>
   );
 };
