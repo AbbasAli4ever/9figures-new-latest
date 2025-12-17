@@ -4,7 +4,7 @@ export interface GalleryItem {
   description: string;
   bgColor: string;
   textColor: string;
-  image: string;
+  image: string; 
   titleColor: string;
   CardBGColor: string;
 }
