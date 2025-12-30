@@ -62,7 +62,7 @@ export const NavigationSection = () => {
 
   return (
     <section
-    id="case-studies"
+  
       className="flex flex-col relative items-center justify-center gap-0 sm:gap-4 lg:gap-12 px-0 sm:px-[100px]  py-[150px] w-full"
       ref={sectionRef}
     >

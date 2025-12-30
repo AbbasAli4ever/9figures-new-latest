@@ -2,17 +2,56 @@
 
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
- 
+import { useRouter, usePathname } from "next/navigation";
+
 const navigationLinks = [
-  { label: "Home", href: "#" },
-  { label: "Best Sellers", href: "#" },
+  { label: "Home", href: "/" },
+
   { label: "Done for you", href: "#Done-for-you" },
   { label: "Case Studies", href: "#case-studies" },
+   { label: "Best Sellers", href: "#" },
   { label: "Creative Portfolio", href: "#" },
 ];
 
 export const Header = (): JSX.Element => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+
+    // Close mobile menu if open
+    setIsMenuOpen(false);
+
+    // If the href is just "#", go to home page
+    if (href === "#") {
+      if (pathname !== "/") {
+        router.push("/");
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    // If we're not on the home page, navigate to home page with the hash
+    if (pathname !== "/") {
+      router.push(`/${href}`);
+      // Wait for navigation, then scroll to the section
+      setTimeout(() => {
+        const element = document.querySelector(href);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 100);
+    } else {
+      // We're already on home page, just smooth scroll to the section
+      const element = document.querySelector(href);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  };
 
   return (
     <>
@@ -46,6 +85,7 @@ export const Header = (): JSX.Element => {
                   key={index}
                   className="font-normal text-dart-contente0e6fa text-base xl:text-lg cursor-pointer hover:text-[#FFDD00] transition-colors duration-200"
                   href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
                 >
                   {link.label}
                 </a>
@@ -98,7 +138,7 @@ export const Header = (): JSX.Element => {
                 key={index}
                 href={link.href}
                 className="text-dart-contente0e6fa text-lg sm:text-xl font-medium cursor-pointer hover:text-[#FFDD00] transition-colors duration-200 w-full"
-                onClick={() => setIsMenuOpen(false)}
+                onClick={(e) => handleNavClick(e, link.href)}
               >
                 {link.label}
               </a>

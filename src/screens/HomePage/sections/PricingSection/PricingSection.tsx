@@ -130,6 +130,7 @@ export const PricingSection = (): JSX.Element => {
 
   return (
     <section
+    id="case-studies"
       className="flex flex-col relative items-center justify-center gap-8 lg:gap-12 px-0 lg:px-[100px] py-0 lg:py-[150px] w-full"
       ref={sectionRef}
     >

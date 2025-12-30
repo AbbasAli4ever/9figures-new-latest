@@ -3,19 +3,19 @@ import React from "react";
 import { Button } from "@/components/ui/button";
 
 const companyLinks = [
-  { label: "Home" },
-  { label: "About" },
-  { label: "Services" },
-  { label: "Projects" },
-  { label: "Career" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Content Marketing", href: "/content-marketing" },
+  { label: "Projects", href: "/projects" },
+  { label: "Career", href: "/career" },
 ];
 
 const socialLinks = [
-  { icon: "/phone-1.svg", label: "Facebook" },
-  { icon: "/phone-2.svg", label: "Instagram" },
-  { icon: "/phone-5.svg", label: "Tiktok" },
-  { icon: "/phone-3.svg", label: "Youtube" },
-  { icon: "/phone-4.svg", label: "Linkedin" },
+  { icon: "/phone-4.svg", label: "LinkedIn", url: "https://www.linkedin.com/9-figure/" },
+  { icon: "/phone-2.svg", label: "Instagram", url: "https://www.instagram.com/9figuresllc/" },
+  { icon: "/phone-1.svg", label: "Facebook", url: "https://www.facebook.com/profile.php?id=61579962839739" },
+  { icon: "/phone-x.svg", label: "X", url: "https://x.com/9figuresllc" },
 ];
  
 export const FooterSection = (): JSX.Element => {
@@ -59,7 +59,7 @@ export const FooterSection = (): JSX.Element => {
                   {companyLinks.map((link, index) => (
                     <li key={index}>
                       <a
-                        href="#"
+                        href={link.href}
                         className="font-p2 font-[number:var(--p2-font-weight)] text-[#fefefe99] text-[17px] sm:text-xl tracking-[var(--p2-letter-spacing)] leading-[var(--p2-line-height)] [font-style:var(--p2-font-style)] hover:text-white transition-colors"
                       >
                         {link.label}
@@ -78,7 +78,9 @@ export const FooterSection = (): JSX.Element => {
                   {socialLinks.map((link, index) => (
                     <li key={index}>
                       <a
-                        href="#"
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="flex items-center gap-2 font-p2 font-[number:var(--p2-font-weight)] text-[#fefefe99] text-[17px] sm:text-xl tracking-[var(--p2-letter-spacing)] leading-[var(--p2-line-height)] [font-style:var(--p2-font-style)] hover:text-white transition-colors"
                       >
                         <img
@@ -102,11 +104,12 @@ export const FooterSection = (): JSX.Element => {
   </p>
 
   <Button
+    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
     variant="outline"
     className="inline-flex items-center gap-3 px-2 sm:px-3 py-2 rounded-[48px] border border-[#ffffff4c] bg-transparent hover:bg-white/10 transition-colors"
   >
     <img className="w-5 h-5" alt="Back to top" src="/phone.svg" />
-    
+
     <span className="hidden sm:inline-block [font-family:'Outfit',Helvetica] font-medium text-white text:sm lg:text-base tracking-[0] leading-[19.2px]">
       Back To Top
     </span>
