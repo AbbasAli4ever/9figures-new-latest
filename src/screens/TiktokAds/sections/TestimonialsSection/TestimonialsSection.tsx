@@ -115,7 +115,7 @@ export const TestimonialsSection = (): JSX.Element => {
                 <span className="[font-family:'Outfit',Helvetica] text-black font-medium text-[15px] sm:text-[18px] tracking-[0] leading-[normal]">
                  Get Your Agency Account Today
                 </span>
-                <img src="/GoogleAssets/arrow.svg" className="w-3 sm:w-4 h-3 sm:h-4 text-black relative top-0 transition-all duration-300 ease-out group-hover:-top-1 animate-[rotate-swing_1s_ease-in-out_infinite]" />
+                <img alt="" src="/GoogleAssets/arrow.svg" className="w-3 sm:w-4 h-3 sm:h-4 text-black relative top-0 transition-all duration-300 ease-out group-hover:-top-1 animate-[rotate-swing_1s_ease-in-out_infinite]" />
               </Button>
 
               <Button

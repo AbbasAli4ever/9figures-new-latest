@@ -62,7 +62,7 @@ const stepsData = [
 
 export const HowItWorksSection = (): JSX.Element => {
   return (
-    <section className="relative w-full bg-[#0C112A] py-16 px-4 sm:px-6 flex flex-col items-center gap-12 lg:px-10 xl:px-[100px] overflow-visible">
+    <section className="relative w-full bg-[#0C112A] max-w-[1440px] mx-auto py-16 px-4 sm:px-6 flex flex-col items-center gap-12 lg:px-10 xl:px-[100px] overflow-visible">
       {/* Top blur border */}
       {/* <div className="hidden xl:block absolute -top-28 left-0 w-full h-[175px] rounded-[1564px] bg-[linear-gradient(180deg,#102146_0%,#171940_100%)] blur-[25px] z-20 pointer-events-none" /> */}
 

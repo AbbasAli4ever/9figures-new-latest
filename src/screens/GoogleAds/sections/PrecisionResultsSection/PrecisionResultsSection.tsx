@@ -50,7 +50,7 @@ const faqData = [
 
 export const PrecisionResultsSection = (): JSX.Element => {
   return (
-    <section className="flex w-full flex-col gap-10 px-4 py-12 sm:gap-12 sm:px-6 sm:py-16 lg:px-10 xl:flex-row xl:items-center xl:gap-12 xl:px-[100px] xl:py-16 relative">
+    <section className="flex w-full flex-col max-w-[1440px] mx-auto gap-10 px-4 py-12 sm:gap-12 sm:px-6 sm:py-16 lg:px-10 xl:flex-row xl:items-center xl:gap-12 xl:px-[100px] xl:py-16 relative">
       <div className="flex flex-col items-start gap-0 sm:gap-16 w-full">
         <h2 className="relative self-stretch [font-family:'Outfit',Helvetica] font-bold text-white text-[36px] sm:text-[48px] xl:text-[66px] text-start tracking-[0] leading-[1.05]">
           <span className="block">Frequently Asked</span> Questions

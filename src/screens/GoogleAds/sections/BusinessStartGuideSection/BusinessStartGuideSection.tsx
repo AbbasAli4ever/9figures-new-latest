@@ -37,7 +37,7 @@ const benefitsData = [
 
 export const BusinessStartGuideSection = (): JSX.Element => {
   return (
-    <section className="flex flex-col w-full items-center gap-12 px-4 sm:px-6 lg:px-10 xl:px-[100px] py-16 sm:py-20 xl:py-[150px] relative">
+    <section className="flex flex-col w-full items-center max-w-[1440px] mx-auto gap-12 px-4 sm:px-6 lg:px-10 xl:px-[100px] py-16 sm:py-20 xl:py-[150px] relative">
       <h2 className="w-full max-w-[640px] text-center text-[36px] sm:text-[44px] lg:text-[54px] xl:text-[66px] font-bold tracking-[-0.5px] leading-[1.1] text-transparent bg-gradient-to-r from-white via-[#AFBEFA] to-[#AFBEFA] bg-clip-text" data-aos="fade-up">
         Key Benefits
       </h2>

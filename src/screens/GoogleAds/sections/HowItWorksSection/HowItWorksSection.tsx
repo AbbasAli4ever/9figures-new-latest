@@ -42,7 +42,7 @@ const stepsData = [
 
 export const HowItWorksSection = (): JSX.Element => {
   return (
-    <section className="relative w-full bg-[#0C112A] py-16 px-4 sm:px-6 flex flex-col items-center gap-12 lg:px-10 xl:px-[100px] overflow-visible">
+    <section className="relative w-full bg-[#0C112A]  py-16 px-4 sm:px-6 flex flex-col items-center gap-12 lg:px-10 xl:px-[100px] overflow-visible">
       {/* Top blur border */}
       <div className="hidden xl:block absolute -top-28 left-0 w-full h-[175px] rounded-[1564px] bg-[linear-gradient(180deg,#102146_0%,#171940_100%)] blur-[25px] z-20 pointer-events-none" />
 
@@ -53,7 +53,7 @@ export const HowItWorksSection = (): JSX.Element => {
 
       <div className="hidden xl:block absolute top-[calc(50.00%_-_398px)] left-[830px] w-[1149px] h-[800px] rounded-[574.5px/400px] blur-[50px] [background:radial-gradient(50%_50%_at_50%_50%,rgba(32,98,186,1)_0%,rgba(33,101,191,0)_100%)] opacity-[0.56] pointer-events-none" />
 
-  <div className="flex flex-col text-center items-center justify-center gap-4 relative self-stretch w-full" data-aos="fade-up">
+  <div className="flex flex-col  text-center items-center justify-center gap-4 relative self-stretch w-full" data-aos="fade-up">
          <h1 className="font-bold text-[#DFE5F9] text-[32px] sm:text-[40px] lg:text-[52px] xl:text-[66px] leading-[100%]">
           <span className="text-[#C5C8DA] text-[28px] sm:text-[36px]">
             From Intro to
@@ -68,7 +68,7 @@ export const HowItWorksSection = (): JSX.Element => {
         
       </div>
 
-      <div className="container mx-auto px-0 sm:px-6 max-w-[1240px] relative z-10">
+      <div className="container mx-auto px-0 sm:px-6 max-w-[1240px] relative z-10 ">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {stepsData.map((step, index) => (
             <Card

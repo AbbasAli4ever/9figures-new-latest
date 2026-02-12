@@ -73,7 +73,7 @@ export const HeroSection = (): JSX.Element => {
 
       <div className=" absolute md:block right-0 top-[600px] md:top-0 w-[200px] md:w-[372px] h-[300px] md:h-[584px] rounded-[26843500px] opacity-[0.704] bg-[rgba(152,16,250,0.30)] blur-[100px] md:blur-[199px] pointer-events-none"></div>
       <div className="absolute  md:block -left-48 md:-left-96 -top-12 md:-top-24 w-[600px] md:w-[1149px] h-[400px] md:h-[800px] rounded-[1149px] opacity-[0.56] [background:radial-gradient(50%_50%_at_50%_50%,#2062BA_0%,rgba(33,101,191,0)_100%)] blur-[30px] md:blur-[50px] pointer-events-none"></div>
-
+      
       <motion.div
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 w-full max-w-7xl"
         initial="hidden"
@@ -200,6 +200,12 @@ export const HeroSection = (): JSX.Element => {
           </div>
         </div>
       </motion.div>
+      {/* LEFT FADE */}
+  {/* <div className="pointer-events-none absolute left-0 top-0 right-0 bottom-0 h-full w-24 z-[500] bg-[#ffffff]"/> */}
+
+  {/* RIGHT FADE */}
+  {/* <div className="pointer-events-none absolute right-0 top-0 h-full w-24 z-20 bg-gradient-to-l from-black via-black/80 to-transparent" /> */}
+
     </section>
   );
 };

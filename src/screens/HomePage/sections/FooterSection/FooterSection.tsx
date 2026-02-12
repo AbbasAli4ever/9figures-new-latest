@@ -2,7 +2,6 @@
 import { Button } from "@/components/ui/button";
 
 const companyLinks = [
-  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Google Ads", href: "/google-ads" },
   { label: "Services", href: "/services" },

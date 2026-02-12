@@ -38,7 +38,7 @@ const comparisonData = [
 
 export const FeaturesOverviewSection = (): JSX.Element => {
   return (
-    <section className="flex flex-col w-full items-center gap-12 px-4 sm:px-6 lg:px-10 xl:px-[100px] py-16 sm:py-20 xl:py-[150px]">
+    <section className="max-w-[1440px] mx-auto flex flex-col w-full items-center gap-12 px-4 sm:px-6 lg:px-10 xl:px-[100px] py-16 sm:py-20 xl:py-[150px]">
       <h1 className="font-bold text-[#DFE5F9] text-center text-[32px] sm:text-[40px] lg:text-[52px] xl:text-[66px] leading-[100%]">
           <span>
             Why{" "}

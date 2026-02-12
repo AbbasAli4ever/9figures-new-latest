@@ -51,7 +51,7 @@ export const TiktokAds = (): JSX.Element => {
   ];
 
   return (
-    <div className="bg-[#0c112a] overflow-hidden w-full max-w-[1440px] relative">
+    <div className="bg-[#0c112a] overflow-hidden w-full relative">
       {decorativeBlurs.map((blur, index) => (
         <div key={`blur-${index}`} className={blur.className} />
       ))}

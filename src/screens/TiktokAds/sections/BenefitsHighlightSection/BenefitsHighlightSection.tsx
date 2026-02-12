@@ -41,7 +41,7 @@ const benefitCards = [
 
 export const BenefitsHighlightSection = (): JSX.Element => {
   return (
-    <section className="flex flex-col w-full items-start gap-8 md:gap-10 lg:gap-12 px-4 sm:px-6 md:px-12 lg:px-16 xl:px-[100px] py-12 sm:py-16 md:py-20 lg:py-28 xl:py-[150px] relative">
+    <section className="max-w-[1440px] mx-auto flex flex-col w-full items-start gap-8 md:gap-10 lg:gap-12 px-4 sm:px-6 md:px-12 lg:px-16 xl:px-[100px] py-12 sm:py-16 md:py-20 lg:py-28 xl:py-[150px] relative">
       <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between w-full gap-6 lg:gap-8">
         <div className="flex flex-col max-w-full lg:max-w-[702px] items-start gap-3 md:gap-4">
           <header className="flex flex-col items-start gap-3 md:gap-4 w-full">

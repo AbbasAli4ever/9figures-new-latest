@@ -39,7 +39,7 @@ const solutionsData = [
 
 export const KeyBenefitsSection = (): JSX.Element => {
   return (
-    <section className="flex flex-col w-full items-start gap-10 px-4 py-10 sm:gap-11 sm:px-6 sm:py-12 lg:gap-12 lg:px-8 lg:py-14 relative xl:px-[100px] xl:py-[150px]">
+    <section className="max-w-[1440px] mx-auto flex flex-col w-full items-start gap-10 px-4 py-10 sm:gap-11 sm:px-6 sm:py-12 lg:gap-12 lg:px-8 lg:py-14 relative xl:px-[100px] xl:py-[150px]">
       <div className="flex flex-col text-center items-center justify-center gap-4 relative self-stretch w-full" data-aos="fade-up">
          <h1 className="font-bold text-[#DFE5F9] text-[32px] sm:text-[40px] lg:text-[52px] xl:text-[66px] leading-[100%]">
           <span className="text-[#C5C8DA] text-[24px] sm:text-[36px]">
