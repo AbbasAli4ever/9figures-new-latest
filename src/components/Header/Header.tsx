@@ -103,7 +103,7 @@ export const Header = (): JSX.Element => {
   return (
     <>
       {/* Header Container */}
-      <header className="fixed top-0 left-0 right-0 bg-[#0c112a]/80 backdrop-blur-sm z-[50]">
+      <header className="fixed top-0 left-0 right-0 bg-[#0c112a]/80 backdrop-blur-sm z-[100]">
         <div className="flex w-full max-w-[1240px] mx-auto items-center justify-between px-4 py-6 sm:px-6 md:px-8 lg:px-10 xl:px-4">
           {/* Logo */}
           <div className="flex-shrink-0 mt-1">

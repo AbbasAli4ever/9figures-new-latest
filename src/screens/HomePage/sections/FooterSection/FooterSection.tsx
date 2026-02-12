@@ -15,7 +15,7 @@ const socialLinks = [
   { icon: "/phone-4.svg", label: "LinkedIn", url: "https://www.linkedin.com/9-figure/" },
   { icon: "/phone-2.svg", label: "Instagram", url: "https://www.instagram.com/9figuresllc/" },
   { icon: "/phone-1.svg", label: "Facebook", url: "https://www.facebook.com/profile.php?id=61579962839739" },
-  { icon: "/X.svg", label: "X", url: "https://x.com/9figuresllc" },
+  { icon: "/X.svg", label: "X (Twitter)", url: "https://x.com/9figuresllc" },
 ];
  
 export const FooterSection = (): JSX.Element => {
