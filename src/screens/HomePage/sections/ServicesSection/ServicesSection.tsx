@@ -56,27 +56,30 @@ export const ServicesSection = () => {
       </Card>
 
       {/* RIGHT SIDE — AUTO SLIDING TESTIMONIALS */}
-      <div className="w-full xl:w-[70%] overflow-hidden">
+      <div className="w-full xl:w-[70%] overflow-hidden relative">
+        <div className="absolute left-0 top-0 h-full w-16 bg-gradient-to-r from-[#0c112a] to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 h-full w-16 bg-gradient-to-l from-[#0c112a] to-transparent z-10 pointer-events-none" />
+       
         <Swiper
-  modules={[Autoplay]}
-  loop
-  speed={6000}
-  autoplay={{
-    delay: 0,
-    disableOnInteraction: false,
-  }}
-  freeMode={{
-    enabled: true,
-    momentum: false,
-  }}
-  slidesPerView={1}
-  spaceBetween={24}
-  breakpoints={{
-    768: { slidesPerView: 2 },
-    1280: { slidesPerView: 2 },
-  }}
-  className="w-full"
->
+          modules={[Autoplay]}
+          loop
+          speed={6000}
+          autoplay={{
+            delay: 0,
+            disableOnInteraction: false,
+          }}
+          freeMode={{
+            enabled: true,
+            momentum: false,
+          }}
+          slidesPerView={1}
+          spaceBetween={24}
+          breakpoints={{
+            768: { slidesPerView: 2 },
+            1280: { slidesPerView: 2 },
+          }}
+          className="w-full"
+        >
           {testimonialData.map((testimonial, index) => (
             <SwiperSlide
               key={index}
