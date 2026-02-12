@@ -80,7 +80,7 @@ export const CallToActionSection = (): JSX.Element => {
               <span className="[font-family:'Outfit',Helvetica] text-black font-medium text-[18px] tracking-[0] leading-[normal]">
                 Book Your Growth Call
               </span>
-              <img src="/icon.png" className="w-5 h-5 text-black relative top-0 transition-all duration-300 ease-out group-hover:-top-1" />
+              <img alt="" src="/icon.png" className="w-5 h-5 text-black relative top-0 transition-all duration-300 ease-out group-hover:-top-1" />
             </Button>
 
             <Button

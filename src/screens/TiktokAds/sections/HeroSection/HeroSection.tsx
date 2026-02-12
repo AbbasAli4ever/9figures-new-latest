@@ -171,6 +171,8 @@ export const HeroSection = (): JSX.Element => {
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.3 }}
       >
+        {/* <div className="absolute left-0 top-0 h-full w-16 bg-gradient-to-r from-[#0f2148] to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 h-full w-16 bg-gradient-to-l from-[#0c112a] to-transparent z-10 pointer-events-none" /> */}
         <div className="flex animate-marquee">
           {/* First set of logos */}
           <div className="flex shrink-0 items-center gap-10">
@@ -200,12 +202,7 @@ export const HeroSection = (): JSX.Element => {
           </div>
         </div>
       </motion.div>
-      {/* LEFT FADE */}
-  {/* <div className="pointer-events-none absolute left-0 top-0 right-0 bottom-0 h-full w-24 z-[500] bg-[#ffffff]"/> */}
-
-  {/* RIGHT FADE */}
-  {/* <div className="pointer-events-none absolute right-0 top-0 h-full w-24 z-20 bg-gradient-to-l from-black via-black/80 to-transparent" /> */}
-
+      
     </section>
   );
 };

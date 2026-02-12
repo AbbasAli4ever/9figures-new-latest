@@ -66,6 +66,7 @@ export const FAQSection = (): JSX.Element => {
 
   return (
     <section className="flex flex-col max-w-[1440px] mx-auto sm:flex-row w-full items-center gap-8 px-4 sm:px-6 lg:px-10 xl:px-[100px] py-16 sm:py-20 relative overflow-hidden">
+      
       <Card className="flex h-[417px] w-full max-w-[360px] sm:w-[360px] flex-col items-start gap-[100px] p-6 rounded-[30px] border border-solid border-[#374467] bg-transparent relative z-10" data-aos="fade-up">
         <CardContent className="p-0 w-full flex flex-col gap-12">
           <img className="w-[156px] h-9" alt="Group" src="/GoogleAssets/group-4-1.png" />
@@ -81,7 +82,9 @@ export const FAQSection = (): JSX.Element => {
         </CardContent>
       </Card>
 
-      <div className="relative overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+      <div className="relative overflow-hidden " data-aos="fade-up" data-aos-delay="100">
+        <div className="absolute left-0 top-0 h-full w-16 bg-gradient-to-r from-[#0c112a] to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 h-full w-16 bg-gradient-to-l from-[#0c112a] to-transparent z-10 pointer-events-none" />
         <div ref={marqueeRef} className="flex items-start gap-8">
           {duplicatedTestimonials.map((testimonial, index) => (
               <Card

@@ -5,19 +5,19 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 const imgStarterIcon =
-  "https://www.figma.com/api/mcp/asset/cb4be304-10b2-4893-a594-0e3c9714d6a8";
+  "/pricingsection.svg";
 const imgProIcon =
-  "https://www.figma.com/api/mcp/asset/75e3a75f-b8e8-4d63-851a-f96234120f74";
+  "/icon2.svg";
 const imgEnterpriseIcon =
-  "https://www.figma.com/api/mcp/asset/87c95235-6c41-40e3-9a30-f0f93d3502af";
+  "/icon3.svg";
 const imgCheckIcon =
-  "https://www.figma.com/api/mcp/asset/c246f1f5-a974-4960-91ed-5ba48e45dfc8";
+  "/tick.svg";
 
 const plans = [
   {
     name: "Starter",
     height: "768px",
-    icon: imgStarterIcon,
+    icon: "/pricingsection.svg",
     iconGradient:
       "linear-gradient(135deg, rgb(49, 65, 88) 0%, rgb(29, 41, 61) 100%)",
     description: "Perfect for small agencies getting started",
@@ -37,7 +37,7 @@ const plans = [
   {
     name: "Pro",
     height: "806px",
-    icon: imgProIcon,
+    icon: "/icon2.svg",
     iconGradient:
       "linear-gradient(135deg, rgb(152, 16, 250) 0%, rgb(230, 0, 118) 100%)",
     description: "For scaling brands and agencies",
@@ -59,7 +59,7 @@ const plans = [
   {
     name: "Enterprise",
     height: "768px",
-    icon: imgEnterpriseIcon,
+    icon: "/icon3.svg",
     iconGradient:
       "linear-gradient(135deg, rgb(225, 113, 0) 0%, rgb(245, 73, 0) 100%)",
     description: "For $100k+/month spenders",

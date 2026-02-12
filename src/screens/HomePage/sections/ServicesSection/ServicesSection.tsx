@@ -88,7 +88,7 @@ export const ServicesSection = () => {
               {/* CARD — UNCHANGED */}
               <Card className="flex flex-col justify-between h-[475px] p-6 bg-headings rounded-[30px]">
                 <CardContent className="p-0 flex flex-col gap-4">
-                  <img className="w-[116px] h-5" src={testimonial.stars} />
+                  <img alt="" className="w-[116px] h-5" src={testimonial.stars} />
 
                   <p className="text-[#E0E6FA] text-[16px] leading-[23.8px]">
                     {testimonial.text}
@@ -109,7 +109,7 @@ export const ServicesSection = () => {
                     ))}
                   </div>
 
-                  <img src="/line-12.svg" />
+                  <img alt="" src="/line-12.svg" />
 
                   <div>
                     <div className="font-semibold text-white">

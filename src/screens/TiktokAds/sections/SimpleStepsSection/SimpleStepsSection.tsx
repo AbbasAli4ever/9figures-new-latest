@@ -144,6 +144,8 @@ export const SimpleStepsSection = (): JSX.Element => {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
+             <div className="absolute left-0 top-0 h-full w-16 bg-gradient-to-r from-[#0c112a] to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 h-full w-16 bg-gradient-to-l from-[#0c112a] to-transparent z-10 pointer-events-none" />
             <div className="flex gap-4 md:gap-8 animate-marquee-testimonials">
               {/* First set of testimonials */}
               {testimonials.map((testimonial, index) => (

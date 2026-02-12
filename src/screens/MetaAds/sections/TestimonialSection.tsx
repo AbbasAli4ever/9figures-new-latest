@@ -71,6 +71,7 @@ export const TestimonialSection = (): JSX.Element => {
         ></div>
       </div>
       <section className="flex flex-col max-w-[1240px] mx-auto gap-8 md:gap-12 px-6 md:px-0 py-16 md:py-[150px] w-full relative">
+        
         <motion.div
           className="flex flex-col [font-family:'Outfit',Helvetica]"
           initial={{ opacity: 0, x: -50 }}
@@ -101,6 +102,7 @@ export const TestimonialSection = (): JSX.Element => {
           </motion.span>
         </motion.div>
         <div className="flex flex-col md:flex-row items-stretch gap-6 md:gap-8 w-full">
+          
           {/* Static Card */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
@@ -135,6 +137,7 @@ export const TestimonialSection = (): JSX.Element => {
               </CardContent>
             </Card>
           </motion.div>
+          
 
           {/* Marquee Container */}
           <motion.div
@@ -144,7 +147,11 @@ export const TestimonialSection = (): JSX.Element => {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
+             <div className="absolute left-0 top-0 h-full w-16 bg-gradient-to-r from-[#0c112a] to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 h-full w-16 bg-gradient-to-l from-[#0c112a] to-transparent z-10 pointer-events-none" />
+            
             <div className="flex gap-4 md:gap-8 animate-marquee-testimonials">
+              
               {/* First set of testimonials */}
               {testimonials.map((testimonial, index) => (
                 <Card
