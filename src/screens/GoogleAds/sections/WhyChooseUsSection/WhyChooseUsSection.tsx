@@ -5,6 +5,7 @@ import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { Draggable } from "gsap/dist/Draggable";
 
+
 const targetAudiences = [
   {
     title: "Marketing & Performance Agencies",
@@ -36,38 +37,75 @@ const targetAudiences = [
 export const WhyChooseUsSection = (): JSX.Element => {
   const containerRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
+  const duplicatedAudiences = [...targetAudiences, ...targetAudiences];
+
+  // useEffect(() => {
+  //   if (typeof window === "undefined") return;
+
+  //   gsap.registerPlugin(Draggable);
+
+  //   const container = containerRef.current;
+  //   const slider = sliderRef.current;
+
+  //   if (!container || !slider) return;
+
+  //   const getMaxScroll = () => {
+  //     return -(slider.scrollWidth - container.offsetWidth);
+  //   };
+
+  //   Draggable.create(slider, {
+  //     type: "x",
+  //     bounds: {
+  //       minX: getMaxScroll(),
+  //       maxX: 0,
+  //     },
+  //     inertia: true,
+  //     edgeResistance: 0.65,
+  //     onDrag: function() {
+  //       gsap.set(slider, { x: this.x });
+  //     },
+  //   });
+
+  //   return () => {
+  //     Draggable.get(slider)?.kill();
+  //   };
+  // }, []);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+  if (!sliderRef.current || !containerRef.current) return;
 
-    gsap.registerPlugin(Draggable);
+  const slider = sliderRef.current;
+  const container = containerRef.current;
 
-    const container = containerRef.current;
-    const slider = sliderRef.current;
+  const totalScroll = slider.scrollWidth;
 
-    if (!container || !slider) return;
+  // Exit if slider fits container
+  if (totalScroll <= container.offsetWidth) return;
 
-    const getMaxScroll = () => {
-      return -(slider.scrollWidth - container.offsetWidth);
-    };
 
-    Draggable.create(slider, {
-      type: "x",
-      bounds: {
-        minX: getMaxScroll(),
-        maxX: 0,
-      },
-      inertia: true,
-      edgeResistance: 0.65,
-      onDrag: function() {
-        gsap.set(slider, { x: this.x });
-      },
-    });
+  const autoSlide = gsap.to(slider, {
+    x: -totalScroll,     // slide left by original width
+    duration: 50,         // adjust speed
+    ease: "linear",       // smooth
+    repeat: -1,           // infinite
+  });
 
-    return () => {
-      Draggable.get(slider)?.kill();
-    };
-  }, []);
+  const handleMouseEnter = () => autoSlide.pause();
+  const handleMouseLeave = () => autoSlide.play();
+
+  container.addEventListener("mouseenter", handleMouseEnter);
+  container.addEventListener("mouseleave", handleMouseLeave);
+
+  // Cleanup
+  return () => {
+    autoSlide.kill();
+    container.removeEventListener("mouseenter", handleMouseEnter);
+    container.removeEventListener("mouseleave", handleMouseLeave);
+  };
+
+}, []);
+
+
 
   return (
     <section className="flex flex-col w-full items-center gap-12 px-4 sm:px-6 lg:px-10 xl:px-[100px] py-16 sm:py-20 xl:py-[150px] relative">
@@ -100,9 +138,9 @@ export const WhyChooseUsSection = (): JSX.Element => {
         </p>
       </div>
 
-      <div ref={containerRef} className="relative w-full cursor-grab active:cursor-grabbing" data-aos="fade-up" data-aos-delay="100">
-        <div ref={sliderRef} className="flex items-center gap-8 relative w-max">
-          {targetAudiences.map((audience, index) => (
+      <div ref={containerRef} className="relative w-full overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+        <div ref={sliderRef} className="flex items-center gap-8 w-max relative z-10">
+          {duplicatedAudiences.map((audience, index) => (
             <Card
               key={index}
               className="relative min-w-[280px] sm:min-w-[320px] md:min-w-[360px] h-[420px] sm:h-[460px] lg:h-[480px] rounded-[20px] overflow-hidden border-0 [background:linear-gradient(0deg,rgba(255,255,255,1)_0%,rgba(255,255,255,1)_100%)]"
@@ -127,6 +165,10 @@ export const WhyChooseUsSection = (): JSX.Element => {
           ))}
         </div>
       </div>
+      {/* Fades outside container */}
+      {/* <div className="absolute left-0 top-0 h-full w-20 z-50 pointer-events-none bg-gradient-to-r from-black/95 to-transparent" />
+      <div className="absolute right-0 top-0 h-full w-20 z-50 pointer-events-none bg-gradient-to-l from-black/95 to-transparent" /> */}
+
     </section>
   );
 };

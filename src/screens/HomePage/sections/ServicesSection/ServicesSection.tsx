@@ -42,7 +42,7 @@ export const ServicesSection = () => {
       {/* LEFT STATIC CARD — FIXED */}
       <Card className="flex flex-col w-full sm:w-[330px] xl:w-full h-[475px] gap-[100px] px-6 py-6 flex-1 rounded-[30px] border border-[#374467] bg-transparent">
         <CardContent className="p-0 w-full h-full flex flex-col gap-[50px]">
-          <img className="w-[156px] h-9" src="/group-4-1-1.png" />
+          <img alt="" className="w-[156px] h-9" src="/group-4-1-1.png" />
 
           <div className="text-[44px] leading-[44px]">
             <span className="font-bold text-white block">

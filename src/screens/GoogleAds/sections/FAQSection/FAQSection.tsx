@@ -65,7 +65,7 @@ export const FAQSection = (): JSX.Element => {
   const duplicatedTestimonials = [...testimonials, ...testimonials, ...testimonials];
 
   return (
-    <section className="flex flex-col sm:flex-row w-full items-center gap-8 px-4 sm:px-6 lg:px-10 xl:px-[100px] py-16 sm:py-20 relative overflow-hidden">
+    <section className="flex flex-col max-w-[1440px] mx-auto sm:flex-row w-full items-center gap-8 px-4 sm:px-6 lg:px-10 xl:px-[100px] py-16 sm:py-20 relative overflow-hidden">
       <Card className="flex h-[417px] w-full max-w-[360px] sm:w-[360px] flex-col items-start gap-[100px] p-6 rounded-[30px] border border-solid border-[#374467] bg-transparent relative z-10" data-aos="fade-up">
         <CardContent className="p-0 w-full flex flex-col gap-12">
           <img className="w-[156px] h-9" alt="Group" src="/GoogleAssets/group-4-1.png" />

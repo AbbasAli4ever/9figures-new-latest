@@ -25,7 +25,7 @@ const features = [
 
 export const PerformanceMetricsSection = (): JSX.Element => {
   return (
-    <section className="relative w-full min-h-[700px] h-[900px] md:h-[874px] bg-[#0C112A] overflow-hidden px-4 pt-12 sm:px-6 sm:pt-8 xl:min-h-screen xl:h-[1024px]">
+    <section className="relative  w-full min-h-[700px] h-[900px] md:h-[874px] bg-[#0C112A] overflow-hidden px-4 pt-12 sm:px-6 sm:pt-8 xl:min-h-screen xl:h-[1024px]">
       <div className="hidden sm:block absolute top-[600px] sm:top-[776px] left-1/2 -translate-x-1/2 w-full sm:w-[1948px] h-[516px] bg-[#3036FD] rounded-[974px/258px] blur-[337px]" />
       <div className="hidden sm:block absolute top-[600px] sm:top-[776px] left-1/2 -translate-x-1/2 w-full sm:w-[1324px] h-[546px] bg-[#4C99FF] rounded-[662px/273px] blur-[115px] opacity-60" />
       <div className="hidden sm:block absolute top-[700px] sm:top-[847px] left-1/2 -translate-x-1/2 w-full sm:w-[1034px] h-[374px] bg-[#FFFFFF] rounded-[517px/187px] blur-[185px] opacity-[0.78]" />
@@ -84,6 +84,7 @@ export const PerformanceMetricsSection = (): JSX.Element => {
             <span className="absolute inset-0 flex items-center justify-center [font-family:'Figtree',Helvetica] font-medium text-lg tracking-[-0.90px] transition-transform duration-300 group-hover:-translate-y-full">
               Become A Partner
               <img
+                alt=""
                 src="/GoogleAssets/arrow.svg"
                 className="w-3 h-3 ml-3 transition-transform duration-300 group-hover:rotate-45"
               />
@@ -91,6 +92,7 @@ export const PerformanceMetricsSection = (): JSX.Element => {
             <span className="absolute inset-0 flex items-center justify-center [font-family:'Figtree',Helvetica] font-medium text-lg tracking-[-0.90px] translate-y-full transition-transform duration-300 group-hover:translate-y-0">
               Scale Up Call
               <img
+                alt=""
                 src="/GoogleAssets/arrow.svg"
                 className="w-3 h-3 ml-3 transition-transform duration-300 group-hover:rotate-45"
               />
