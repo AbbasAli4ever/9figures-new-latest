@@ -87,12 +87,12 @@ export const IntroSection = () => {
       initial="hidden"
       animate="show"
       variants={staggerParent}
-    className="
+      className="
   relative w-full 
-  min-h-[100svh] lg:min-h-screen 
+  min-h-[650px] sm:min-h-[100vh] lg:min-h-screen 
   bg-[#0c112a] 
   overflow-hidden
-  flex items-center justify-center
+  flex items-start sm:items-center justify-center
 "
     >
       {/* ====================================================== */}
@@ -108,7 +108,7 @@ export const IntroSection = () => {
             onAnimationComplete={() => {
               setTimeout(() => setIntroDone(true), 800);
             }}
-            className="absolute inset-0 flex justify-center items-center z-[300]"
+            className="absolute inset-0 flex justify-center items-center z-[40]"
             style={{ backgroundColor: "#0c112a" }}
           >
             <motion.img
@@ -147,12 +147,11 @@ export const IntroSection = () => {
 
           {/* BACKGROUND MASK */}
           <img
-           className="
+            className="
   absolute bottom-0 left-1/2 -translate-x-1/2 
   w-full 
   h-[50vh] sm:h-[70vh] lg:h-[80vh]
 "
-
             alt="Mask group"
             src="/mask-group.png"
           />
@@ -192,25 +191,24 @@ export const IntroSection = () => {
                 style={{ transform: `rotate(${card.rotate}deg)` }}
                 src={card.imageSrc}
               />
-            )
+            ),
           )}
 
           {/* ====================================================== */}
           {/* 🔥 CENTER MAIN CONTENT (AFTER INTRO SPLASH) */}
-<motion.div
-  initial="hidden"
-  animate="show"
-  variants={staggerParent}
-  className="
-    relative z-[50]
+          <motion.div
+            initial="hidden"
+            animate="show"
+            variants={staggerParent}
+            className="
+    relative z-[10]
     flex flex-col items-center justify-center
     gap-6 lg:gap-14
     px-4 sm:px-6 lg:px-0
-    py-24 sm:py-28 lg:py-0
+    py-4 sm:py-28 lg:py-0
     text-center
   "
->
-
+          >
             {/* Heading */}
             <motion.h1
               variants={fadeUp}

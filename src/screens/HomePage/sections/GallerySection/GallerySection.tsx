@@ -161,6 +161,7 @@ useEffect(() => {
   /* ================= JSX ================= */
   return (
     <section
+    id="services"
       ref={sectionRef}
       className="relative w-full -mt-[120px] sm:mt-[100px]"
     >

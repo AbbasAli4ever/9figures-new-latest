@@ -1,0 +1,1 @@
+export { BenefitsHighlightSection } from "./BenefitsHighlightSection";

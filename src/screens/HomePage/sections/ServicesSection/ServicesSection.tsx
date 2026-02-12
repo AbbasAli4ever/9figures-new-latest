@@ -2,7 +2,6 @@ import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
-import "swiper/css";
 const testimonialData = [
   {
     stars: "/container.svg",
@@ -57,15 +56,7 @@ export const ServicesSection = () => {
       </Card>
 
       {/* RIGHT SIDE — AUTO SLIDING TESTIMONIALS */}
-     <div className="relative w-full xl:w-[70%] overflow-hidden">
-      {/* LEFT INNER SHADOW */}
-  <div className="pointer-events-none absolute left-0 top-0 h-full w-20 z-20
-    bg-gradient-to-r from-[#0b1020]/90 to-transparent" />
-
-  {/* RIGHT INNER SHADOW */}
-  <div className="pointer-events-none absolute right-0 top-0 h-full w-20 z-20
-    bg-gradient-to-l from-[#0b1020]/90 to-transparent" />
-
+      <div className="w-full xl:w-[70%] overflow-hidden">
         <Swiper
   modules={[Autoplay]}
   loop

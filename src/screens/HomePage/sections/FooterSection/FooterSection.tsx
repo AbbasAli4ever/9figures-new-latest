@@ -1,10 +1,10 @@
-import { ArrowUpRightIcon } from "lucide-react";
-import React from "react";
+"use client";
 import { Button } from "@/components/ui/button";
 
 const companyLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+  { label: "Google Ads", href: "/google-ads" },
   { label: "Services", href: "/services" },
   { label: "Content Marketing", href: "/content-marketing" },
   { label: "Projects", href: "/projects" },
@@ -15,7 +15,7 @@ const socialLinks = [
   { icon: "/phone-4.svg", label: "LinkedIn", url: "https://www.linkedin.com/9-figure/" },
   { icon: "/phone-2.svg", label: "Instagram", url: "https://www.instagram.com/9figuresllc/" },
   { icon: "/phone-1.svg", label: "Facebook", url: "https://www.facebook.com/profile.php?id=61579962839739" },
-  { icon: "/phone-x.svg", label: "X (Twitter)", url: "https://x.com/9figuresllc" },
+  { icon: "/X.svg", label: "X", url: "https://x.com/9figuresllc" },
 ];
  
 export const FooterSection = (): JSX.Element => {
@@ -125,7 +125,7 @@ export const FooterSection = (): JSX.Element => {
           background: `radial-gradient(circle at 50% 50%, #2062BA 0%, rgba(98, 10, 222, 0.8) 50%, rgba(128, 0, 128, 0) 100%), url('/path/to/gradient.png')`,
           backgroundSize: 'cover', // Ensures the image covers the area
           backgroundPosition: 'center', // Centers the image within the element
-          backgroundRepeat: 'no-repeat', // Prevents image repetition
+          backgroundRepeat: 'no-repeat', // Prevents image 
         }}
       />
 

@@ -77,7 +77,7 @@ export const CallToActionSection = (): JSX.Element => {
               variant="outline"
               className="px-8 py-5 rounded-[32px] border border-solid bg-[#FFDD00] border-[#dfe5f9] inline-flex items-center gap-2 w-[289px] h-[60px]"
             >
-              <span className="[font-family:'Outfit',Helvetica] font-medium text-[18px] tracking-[0] leading-[normal]">
+              <span className="[font-family:'Outfit',Helvetica] text-black font-medium text-[18px] tracking-[0] leading-[normal]">
                 Book Your Growth Call
               </span>
               <img src="/icon.png" className="w-5 h-5 text-black relative top-0 transition-all duration-300 ease-out group-hover:-top-1" />
