@@ -122,20 +122,17 @@ export const CallToActionSection = (): JSX.Element => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.7 }}
             >
+             
+
               <Button
+                variant="outline"
                 size="lg"
-                className="inline-flex items-center gap-2 px-6 md:px-8 py-5 md:py-7 bg-e-9c-9-8e hover:bg-e-9c-9-8e/90 rounded-[555px] [font-family:'Outfit',Helvetica] font-semibold text-headings text-base md:text-lg w-full md:w-auto"
+                className="text-black inline-flex items-center gap-2 px-6 md:px-8 py-5 md:py-8 rounded-[32px] bg-[#FFDD00] border-[#dfe5f9] [font-family:'Outfit',Helvetica] font-semibold text-base md:text-lg w-full md:w-auto"
               >
                 Get Your Agency Account Today
-                <Image
-                  alt="arrow"
-                  width={26}
-                  height={26}
-                  src="/MetaAssets/buttonIcon.svg"
-                  className="w-[26px] max-sm:w-[20px] max-sm:h-[20px] h-[26px] animate-bounce-arrow"
-                />
+                <img alt="" src="/GoogleAssets/arrow.svg" className="w-4 h-4 text-black relative top-0 transition-all duration-300 ease-out group-hover:-top-1 animate-[rotate-swing_1s_ease-in-out_infinite]" />
               </Button>
-
+              
               <Button
                 variant="outline"
                 size="lg"
@@ -152,7 +149,7 @@ export const CallToActionSection = (): JSX.Element => {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.8 }}
           >
-            <Badge className="inline-flex max-sm:hidden items-center gap-1.5 md:gap-2 px-3 md:px-4 py-1.5 md:py-2 rounded-[5555px] bg-[#00000001] backdrop-blur-[2.0px] backdrop-brightness-[110%] [-webkit-backdrop-filter:blur(2.0px)_brightness(110%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.40),inset_1px_0_0_rgba(255,255,255,0.32),inset_0_-1px_1px_rgba(0,0,0,0.13),inset_-1px_0_1px_rgba(0,0,0,0.11)] border-transparent">
+            <Badge className="inline-flex max-sm:hidden items-center gap-1.5 md:gap-2 px-3 md:px-4 py-1.5 md:py-2 rounded-[5555px] bg-[#00000001] backdrop-blur-[2.0px] backdrop-brightness-[110%] [-webkit-backdrop-filter:blur(2.0px)_brightness(110%)]  border-transparent">
               <Image
                 className="w-5 h-5 md:w-6 md:h-6"
                 alt="ShieldIcon icon"

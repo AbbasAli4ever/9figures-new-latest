@@ -37,7 +37,7 @@ const targetAudiences = [
 export const WhyChooseUsSection = (): JSX.Element => {
   const containerRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
-  const duplicatedAudiences = [...targetAudiences, ...targetAudiences];
+  const duplicatedAudiences = [...targetAudiences, ...targetAudiences,...targetAudiences, ...targetAudiences,...targetAudiences, ...targetAudiences];
 
   // useEffect(() => {
   //   if (typeof window === "undefined") return;
@@ -85,7 +85,7 @@ export const WhyChooseUsSection = (): JSX.Element => {
 
   const autoSlide = gsap.to(slider, {
     x: -totalScroll,     // slide left by original width
-    duration: 50,         // adjust speed
+    duration: 100,         // adjust speed
     ease: "linear",       // smooth
     repeat: -1,           // infinite
   });

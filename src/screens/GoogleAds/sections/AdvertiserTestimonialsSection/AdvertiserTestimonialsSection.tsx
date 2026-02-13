@@ -39,6 +39,22 @@ const comparisonData = [
 export const AdvertiserTestimonialsSection = (): JSX.Element => {
   return (
     <section className="flex flex-col w-full items-center gap-12 px-4 sm:px-6 lg:px-10 xl:px-[100px] py-16 sm:py-20 xl:py-[150px]">
+      <div className="flex flex-col items-center gap-8 relative w-full">
+          <header className="flex flex-col items-center gap-4 relative w-full" data-aos="fade-up">
+            <h2 className="relative w-full [font-family:'Outfit',Helvetica] font-normal text-dart-contentc5c8da text-[32px] sm:text-[66px] text-center tracking-[0] leading-[32px] sm:leading-[66px]">
+              <span className="font-bold text-[#C4C7D9] leading-[32px] sm:leading-[72.6px]">
+                Why  
+              </span>
+              <span className="[font-family:'Playfair_Display',Helvetica] font-semibold italic text-[#FFDD00] leading-[32px] sm:leading-[72.6px]">
+                {" "}9-Figure<br />
+              </span>
+              <span className="font-bold text-[#C4C7D9] leading-[32px] sm:leading-[72.6px]">
+                {" "}
+                Over Others
+              </span>
+            </h2>
+          </header>
+        </div>
       <div className="flex flex-col items-start w-full max-w-[1240px] rounded-2xl overflow-hidden" data-aos="fade-up">
         <div className="w-full overflow-x-auto">
           <Table className="min-w-[640px]">

@@ -27,7 +27,7 @@ const traditionalFeatures = [
 
 export const ComparisonSection = (): JSX.Element => {
   return (
-    <section className="w-full max-w-[1240px] mx-auto px-6 md:px-0 py-16 md:py-[150px] flex flex-col gap-8 md:gap-12 relative">
+    <section className="w-full max-w-[1240px] mx-auto px-8 py-16 md:py-[150px] flex flex-col gap-8 md:gap-12 relative">
       {/* Header */}
       <motion.div
         className="flex flex-col gap-3 md:gap-4 items-center text-center"
@@ -237,6 +237,7 @@ export const ComparisonSection = (): JSX.Element => {
       </div>
 
       {/* CTA */}
+      <div className="w-full px-6 lg:px-20">
       <motion.div
         className="flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0"
         initial={{ opacity: 0, y: 30 }}
@@ -269,7 +270,7 @@ export const ComparisonSection = (): JSX.Element => {
             <ArrowUpRight className="w-5 h-5 ml-3 transition-transform duration-300 group-hover:rotate-45" />
           </span>
         </button>
-      </motion.div>
+      </motion.div></div>
     </section>
   );
 };

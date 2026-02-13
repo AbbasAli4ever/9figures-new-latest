@@ -70,10 +70,10 @@ export const TestimonialSection = (): JSX.Element => {
           }}
         ></div>
       </div>
-      <section className="flex flex-col max-w-[1240px] mx-auto gap-8 md:gap-12 px-6 md:px-0 py-16 md:py-[150px] w-full relative">
+      <section className="flex flex-col max-w-[1240px] mx-auto gap-8 md:gap-12 px-6 py-16 md:py-[150px] w-full relative">
         
         <motion.div
-          className="flex flex-col [font-family:'Outfit',Helvetica]"
+          className="flex flex-col [font-family:'Outfit',Helvetica] w-full"
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.5 }}
