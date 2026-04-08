@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "npm run build:css && next dev",
     "build:css": "tailwindcss -i styles/tailwind-input.css -o public/tailwind.css --minify",
-    "build": "npm run build:css && next build",
+    "build": "npm run build:css && next build", 
     "start": "next start",
     "lint": "next lint"
   },
