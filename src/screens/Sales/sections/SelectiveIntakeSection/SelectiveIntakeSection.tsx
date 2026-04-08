@@ -62,8 +62,8 @@ export const SelectiveIntakeSection = (): JSX.Element => {
       </div>
 
       {/* Footer area */}
-      <footer className="flex flex-col items-start gap-6 xl:gap-[35px] relative self-stretch w-full">
-        {/* Footer top row: logo, nav, social */}
+      {/* <footer className="flex flex-col items-start gap-6 xl:gap-[35px] relative self-stretch w-full">
+   
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-4 px-4 sm:px-12 xl:px-[156px] py-0 self-stretch w-full">
           <img
             className="w-[93.5px] h-[30.32px]"
@@ -89,7 +89,7 @@ export const SelectiveIntakeSection = (): JSX.Element => {
           </div>
         </div>
 
-        {/* Footer bottom: divider + copyright */}
+  
         <div className="flex flex-col items-center justify-center gap-5 self-stretch w-full">
           <div className="relative bg-gray-600 self-stretch w-[85%] mx-auto h-px" />
 
@@ -111,7 +111,7 @@ export const SelectiveIntakeSection = (): JSX.Element => {
             </div>
           </div>
         </div>
-      </footer>
+      </footer> */}
     </section>
   );
 };
