@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FooterSection } from "@/screens/HomePage/sections/FooterSection";
+import { ConditionalFooter } from "@/components/ConditionalFooter";
 import { Header } from "@/components/Header";
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ export default function RootLayout({
         <Header />
         <div className="flex min-h-screen flex-col">
           <main className="flex-1">{children}</main>
-          <FooterSection />
+          <ConditionalFooter />
         </div>
       </body>
     </html>
