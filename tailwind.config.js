@@ -13,6 +13,9 @@ module.exports = {
         "e-9c-9-8e": "var(--e-9c-9-8e)",
         headings: "var(--headings)",
         "x-5e-6277": "var(--x-5e-6277)",
+        "x-01": "var(--x-01)",
+        "accent-0-0a-6-3e": "var(--accent-0-0a-6-3e)",
+        "cool-gray50": "var(--cool-gray50)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -52,6 +55,7 @@ module.exports = {
         "h4-CARD": "var(--h4-CARD-font-family)",
         p2: "var(--p2-font-family)",
         p3: "var(--p3-font-family)",
+        "p-2": "var(--p-2-font-family)",
         sans: [
           "ui-sans-serif",
           "system-ui",

@@ -1,0 +1,54 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_176_274)">
+<mask id="mask0_176_274" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">
+<path d="M39 39V1H1V39H39Z" fill="white" stroke="white" stroke-width="2"/>
+</mask>
+<g mask="url(#mask0_176_274)">
+<path d="M37 26.0509C37 27.6422 35.71 28.9323 34.1186 28.9323H5.88136C4.28998 28.9323 3 27.6422 3 26.0509V5.88141C3 4.29011 4.28998 3.00005 5.88136 3.00005H34.1186C35.71 3.00005 37 4.29011 37 5.88141V26.0509Z" stroke="url(#paint0_linear_176_274)" stroke-width="2" stroke-miterlimit="10"/>
+<path d="M22.8809 28.9322V31.2373C22.8809 34.42 25.4609 37 28.6436 37" stroke="url(#paint1_linear_176_274)" stroke-width="2" stroke-miterlimit="10"/>
+<path d="M17.1182 28.9322V31.2373C17.1182 34.42 14.5381 37 11.3555 37H28.6436" stroke="url(#paint2_linear_176_274)" stroke-width="2" stroke-miterlimit="10"/>
+<path d="M14.2354 11.644C14.2354 13.2353 12.9454 14.5254 11.354 14.5254C9.76264 14.5254 8.47266 13.2353 8.47266 11.644C8.47266 10.0527 9.76264 8.76268 11.354 8.76268C12.9454 8.76268 14.2354 10.0527 14.2354 11.644Z" stroke="url(#paint3_linear_176_274)" stroke-width="2" stroke-miterlimit="10"/>
+<path d="M22.8819 20.2882C22.8819 21.8795 21.5919 23.1696 20.0005 23.1696C18.4091 23.1696 17.1191 21.8795 17.1191 20.2882C17.1191 18.6969 18.4091 17.4068 20.0005 17.4068C21.5919 17.4068 22.8819 18.6969 22.8819 20.2882Z" stroke="url(#paint4_linear_176_274)" stroke-width="2" stroke-miterlimit="10"/>
+<path d="M31.5244 11.644C31.5244 13.2353 30.2344 14.5254 28.6431 14.5254C27.0517 14.5254 25.7617 13.2353 25.7617 11.644C25.7617 10.0527 27.0517 8.76268 28.6431 8.76268C30.2344 8.76268 31.5244 10.0527 31.5244 11.644Z" stroke="url(#paint5_linear_176_274)" stroke-width="2" stroke-miterlimit="10"/>
+<path d="M13.3926 13.6815L17.9618 18.2507" stroke="url(#paint6_linear_176_274)" stroke-width="2" stroke-miterlimit="10"/>
+<path d="M22.0352 18.2507L26.6044 13.6815" stroke="url(#paint7_linear_176_274)" stroke-width="2" stroke-miterlimit="10"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_176_274" x1="3" y1="15.9662" x2="37" y2="15.9662" gradientUnits="userSpaceOnUse">
+<stop offset="0.173077" stop-color="white"/>
+<stop offset="1" stop-color="#AFBEFA"/>
+</linearGradient>
+<linearGradient id="paint1_linear_176_274" x1="22.8809" y1="32.9661" x2="28.6436" y2="32.9661" gradientUnits="userSpaceOnUse">
+<stop offset="0.173077" stop-color="white"/>
+<stop offset="1" stop-color="#AFBEFA"/>
+</linearGradient>
+<linearGradient id="paint2_linear_176_274" x1="11.3555" y1="32.9661" x2="28.6436" y2="32.9661" gradientUnits="userSpaceOnUse">
+<stop offset="0.173077" stop-color="white"/>
+<stop offset="1" stop-color="#AFBEFA"/>
+</linearGradient>
+<linearGradient id="paint3_linear_176_274" x1="8.47266" y1="11.644" x2="14.2354" y2="11.644" gradientUnits="userSpaceOnUse">
+<stop offset="0.173077" stop-color="white"/>
+<stop offset="1" stop-color="#AFBEFA"/>
+</linearGradient>
+<linearGradient id="paint4_linear_176_274" x1="17.1191" y1="20.2882" x2="22.8819" y2="20.2882" gradientUnits="userSpaceOnUse">
+<stop offset="0.173077" stop-color="white"/>
+<stop offset="1" stop-color="#AFBEFA"/>
+</linearGradient>
+<linearGradient id="paint5_linear_176_274" x1="25.7617" y1="11.644" x2="31.5244" y2="11.644" gradientUnits="userSpaceOnUse">
+<stop offset="0.173077" stop-color="white"/>
+<stop offset="1" stop-color="#AFBEFA"/>
+</linearGradient>
+<linearGradient id="paint6_linear_176_274" x1="13.3926" y1="15.9661" x2="17.9618" y2="15.9661" gradientUnits="userSpaceOnUse">
+<stop offset="0.173077" stop-color="white"/>
+<stop offset="1" stop-color="#AFBEFA"/>
+</linearGradient>
+<linearGradient id="paint7_linear_176_274" x1="22.0352" y1="15.9661" x2="26.6044" y2="15.9661" gradientUnits="userSpaceOnUse">
+<stop offset="0.173077" stop-color="white"/>
+<stop offset="1" stop-color="#AFBEFA"/>
+</linearGradient>
+<clipPath id="clip0_176_274">
+<rect width="40" height="40" fill="white"/>
+</clipPath>
+</defs>
+</svg>

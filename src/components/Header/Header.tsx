@@ -12,6 +12,7 @@ const navigationLinks = [
   { label: "Done for you", href: "#Done-for-you" },
   { label: "Case Studies", href: "#case-studies" },
   { label: "Services", href: "#services" },
+  { label: "Sales", href: "/sales" },
   // { label: "Creative Portfolio", href: "#" },
 ];
 
