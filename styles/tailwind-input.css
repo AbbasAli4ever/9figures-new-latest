@@ -192,6 +192,7 @@
     --ring: 215 20.2% 65.1%;
 
     --radius: 0.5rem;
+     --font-satoshi: 'Satoshi', sans-serif;
   }
 
   .dark {
@@ -257,4 +258,24 @@
 
 .animate-marquee {
   animation: marquee 5s linear infinite;
+}
+
+@layer utilities {
+  .digit-slot {
+    display: inline-block;
+    overflow: hidden;
+    height: 1em;
+    line-height: 1;
+    vertical-align: top;
+  }
+
+  .digit-track {
+    will-change: transform;
+  }
+
+  .digit-face {
+    display: block;
+    height: 1em;
+    line-height: 1;
+  }
 }

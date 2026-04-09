@@ -51,6 +51,7 @@ module.exports = {
         },
       },
       fontFamily: {
+        satoshi: ["var(--font-satoshi)", "sans-serif"],
         "h2-CARD": "var(--h2-CARD-font-family)",
         "h4-CARD": "var(--h4-CARD-font-family)",
         p2: "var(--p2-font-family)",

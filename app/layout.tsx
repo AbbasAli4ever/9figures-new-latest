@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { ConditionalFooter } from "@/components/ConditionalFooter";
-import { Header } from "@/components/Header";
+import Providers from "./providers";
+import ClientBody from "./ClientBody";
 
 export const metadata: Metadata = {
   title: "9figures",
@@ -25,17 +25,18 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
           rel="stylesheet"
         />
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,300,400&display=swap"
+          rel="stylesheet"
+        />
         <link rel="stylesheet" href="/tailwind.css" />
         <link rel="stylesheet" href="/swiper.css" />
         <link rel="stylesheet" href="/aos.css" />
       </head>
-      <body className="bg-[#0c112a] text-white">
-        <Header />
-        <div className="flex min-h-screen flex-col">
-          <main className="flex-1">{children}</main>
-          <ConditionalFooter />
-        </div>
-      </body>
+      <Providers>
+        <ClientBody>{children}</ClientBody>
+      </Providers>
     </html>
   );
 }
