@@ -254,7 +254,7 @@ const TestimonialCarousel = () => {
   const t = testimonials[active];
 
   return (
-    <div className="flex flex-col w-full items-center justify-center gap-8 xl:gap-[50px] px-4 sm:px-12 xl:px-[156px] py-10 xl:py-[70px] relative flex-[0_0_auto]">
+    <div id="testimonials" className="flex flex-col w-full items-center justify-center gap-8 xl:gap-[50px] px-4 sm:px-12 xl:px-[156px] py-10 xl:py-[70px] relative flex-[0_0_auto]">
       {/* Header */}
       <div className="flex flex-col items-center gap-2 relative self-stretch w-full flex-[0_0_auto]">
         <p className="relative w-fit mt-[-1.00px] [font-family:'Work_Sans',Helvetica] font-medium italic text-[#ec4248] text-base text-center tracking-[0] leading-[30.6px] whitespace-nowrap">
@@ -380,6 +380,8 @@ const FeatureCard = ({
 export const PerformanceNarrativeSection = (): JSX.Element => {
   const trackRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
+  const stats2Ref = useRef<HTMLDivElement>(null);
 
   const [stat1, setStat1] = useState(0);
   const [stat2, setStat2] = useState(0);
@@ -391,17 +393,45 @@ export const PerformanceNarrativeSection = (): JSX.Element => {
   const [stat8, setStat8] = useState(0);
 
   useEffect(() => {
-    const t = setTimeout(() => {
-      setStat1(7.1);
-      setStat2(1.1);
-      setStat3(6001);
-      setStat4(72);
-      setStat5(10);
-      setStat6(8);
-      setStat7(5);
-      setStat8(3);
-    }, 200);
-    return () => clearTimeout(t);
+    const el = statsRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStat1(7.1);
+          setStat2(1.1);
+          setStat3(6001);
+          setStat4(72);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = stats2Ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStat5(10);
+          setStat6(8);
+          setStat7(5);
+          setStat8(3);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -558,14 +588,14 @@ export const PerformanceNarrativeSection = (): JSX.Element => {
       </div>
 
       {/* ── 4. Top stats row ── */}
-      <div className="px-4 sm:px-12 xl:px-[156px] py-10 xl:py-[70px] grid grid-cols-2 xl:flex xl:flex-row items-start justify-center gap-6 xl:gap-[50px] relative self-stretch w-full flex-[0_0_auto]">
+      <div ref={statsRef} className="px-4 sm:px-12 xl:px-[156px] py-10 xl:py-[70px] grid grid-cols-2 xl:flex xl:flex-row items-start justify-center gap-6 xl:gap-[50px] relative self-stretch w-full flex-[0_0_auto]">
         {/* Stat 1 – $7.1M+ */}
-        <div className="shadow-[5px_2px_12px_#0000001a,20px_8px_22px_#00000017,45px_19px_29px_#0000000d,80px_34px_35px_#00000003,125px_53px_38px_transparent] flex flex-col items-center gap-2 relative flex-1 self-stretch grow rounded-[30px]">
+        <div className=" flex flex-col items-center gap-2 relative flex-1 self-stretch grow rounded-[30px]">
           <div className="inline-flex items-center relative flex-[0_0_auto]">
             <NumberFlow
               value={stat1}
               format={{ style: "currency", currency: "USD", minimumFractionDigits: 1, maximumFractionDigits: 1, notation: "compact", compactDisplay: "short" }}
-              suffix="+"
+              suffix="M+"
               className="[font-family:'Unbounded',Helvetica] font-medium text-[#ec4248] text-[26px] sm:text-[34px] xl:text-[44px] tracking-[0] leading-tight xl:leading-[52px]"
             />
           </div>
@@ -578,12 +608,12 @@ export const PerformanceNarrativeSection = (): JSX.Element => {
         <div className="hidden xl:block relative bg-gray-800 w-px h-[98px]" />
 
         {/* Stat 2 – $1.1M+ */}
-        <div className="shadow-[5px_2px_12px_#0000001a,20px_8px_22px_#00000017,45px_19px_29px_#0000000d,80px_34px_35px_#00000003,125px_53px_38px_transparent] flex flex-col items-center gap-2 relative flex-1 self-stretch grow rounded-[30px]">
+        <div className="flex flex-col items-center gap-2 relative flex-1 self-stretch grow rounded-[30px]">
           <div className="inline-flex items-center relative flex-[0_0_auto]">
             <NumberFlow
               value={stat2}
               format={{ style: "currency", currency: "USD", minimumFractionDigits: 1, maximumFractionDigits: 1, notation: "compact", compactDisplay: "short" }}
-              suffix="+"
+              suffix="M+"
               className="[font-family:'Unbounded',Helvetica] font-medium text-[#ec4248] text-[26px] sm:text-[34px] xl:text-[44px] tracking-[0] leading-tight xl:leading-[52px]"
             />
           </div>
@@ -599,7 +629,7 @@ export const PerformanceNarrativeSection = (): JSX.Element => {
           <div className="inline-flex items-center relative flex-[0_0_auto]">
             <NumberFlow
               value={stat3}
-              prefix="$"
+              prefix=""
               suffix="+"
               className="[font-family:'Unbounded',Helvetica] font-medium text-[#ec4248] text-[26px] sm:text-[34px] xl:text-[44px] tracking-[0] leading-tight xl:leading-[52px]"
             />
@@ -738,7 +768,7 @@ export const PerformanceNarrativeSection = (): JSX.Element => {
       </div>
 
       {/* ── 8. Bottom stats row ── */}
-      <div className="pt-0 pb-10 xl:pb-[70px] px-4 sm:px-12 xl:px-[156px] grid grid-cols-2 xl:flex xl:flex-row items-start justify-center gap-6 xl:gap-[50px] relative self-stretch w-full flex-[0_0_auto]">
+      <div ref={stats2Ref} className="pt-0 pb-10 xl:pb-[70px] px-4 sm:px-12 xl:px-[156px] grid grid-cols-2 xl:flex xl:flex-row items-start justify-center gap-6 xl:gap-[50px] relative self-stretch w-full flex-[0_0_auto]">
         {/* 8+ Years */}
         <div className="flex flex-col items-center gap-2 relative flex-1 self-stretch grow rounded-[30px]">
           <div className="inline-flex items-center relative flex-[0_0_auto]">

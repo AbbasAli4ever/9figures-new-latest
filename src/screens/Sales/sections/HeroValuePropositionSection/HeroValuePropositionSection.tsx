@@ -1,6 +1,12 @@
+"use client";
+
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { CalendlyModal } from "@/components/CalendlyModal";
 
 export const HeroValuePropositionSection = (): JSX.Element => {
+  const [modalOpen, setModalOpen] = useState(false);
+
   return (
     <section className="relative w-full mx-auto max-w-[1440px] min-h-[400px] xl:min-h-[693px]">
 
@@ -53,17 +59,27 @@ export const HeroValuePropositionSection = (): JSX.Element => {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-[18px] w-full">
-          <Button className="w-full sm:w-auto h-auto px-[18px] py-[14.4px] bg-[#ec4248] hover:bg-[#ec4248]/90 rounded-[4.5px] [font-family:'Inter',Helvetica] font-semibold text-[#ffffff] text-[14.4px] leading-[21.6px] whitespace-nowrap border-0">
+          <Button
+            onClick={() => setModalOpen(true)}
+            className="w-full sm:w-auto h-auto px-[18px] py-[14.4px] bg-[#ec4248] hover:bg-[#ec4248]/90 rounded-[4.5px] [font-family:'Inter',Helvetica] font-semibold text-[#ffffff] text-[14.4px] leading-[21.6px] whitespace-nowrap border-0"
+          >
             Get Your Free Growth Audit →
           </Button>
           <Button
             variant="outline"
+            onClick={() => document.getElementById("testimonials")?.scrollIntoView({ behavior: "smooth" })}
             className="w-full sm:w-auto h-auto px-[18px] py-[14.4px] bg-transparent hover:bg-transparent border-[0.9px] border-solid border-[#ec4248] rounded-[4.5px] [font-family:'Inter',Helvetica] font-semibold text-[#ec4248] hover:text-[#ec4248] text-[14.4px] leading-[21.6px] whitespace-nowrap"
           >
             See the proof
           </Button>
         </div>
       </div>
+
+      <CalendlyModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        url="https://calendly.com/d/cxvs-r6z-dfg/swiftnine-hk-setup-consultation"
+      />
     </section>
   );
 };

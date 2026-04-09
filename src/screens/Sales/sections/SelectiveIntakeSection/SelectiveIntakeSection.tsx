@@ -1,4 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { CalendlyModal } from "@/components/CalendlyModal";
 
 const navLinks = [
   { label: "Case Studies", href: "#" },
@@ -11,6 +15,8 @@ const legalLinks = [
 ];
 
 export const SelectiveIntakeSection = (): JSX.Element => {
+  const [modalOpen, setModalOpen] = useState(false);
+
   return (
     <section className="flex flex-col w-full mx-auto max-w-[1440px] items-start">
       {/* CTA / Hero area */}
@@ -41,17 +47,10 @@ export const SelectiveIntakeSection = (): JSX.Element => {
         {/* CTA button block */}
         <div className="flex flex-col items-center gap-4 relative w-full sm:w-auto">
           <Button
-            asChild
-            className="w-full sm:w-auto h-[54px] px-5 py-[14.4px] bg-[#ec4248] hover:bg-[#d03a3f] inline-flex flex-col items-center justify-center gap-[9px] rounded-[4.5px] border-0"
+            onClick={() => setModalOpen(true)}
+            className="w-full sm:w-auto h-[54px] px-5 py-[14.4px] bg-[#ec4248] hover:bg-[#d03a3f] inline-flex flex-col items-center justify-center gap-[9px] rounded-[4.5px] border-0 [font-family:'Inter',Helvetica] font-semibold text-[#ffffff] text-[14.4px] tracking-[0] leading-[21.6px] whitespace-nowrap"
           >
-            <a
-              href="#"
-              rel="noopener noreferrer"
-              target="_blank"
-              className="[font-family:'Inter',Helvetica] font-semibold text-[#ffffff] text-[14.4px] tracking-[0] leading-[21.6px] whitespace-nowrap"
-            >
-              Apply for Your Free Growth Audit →
-            </a>
+            Apply for Your Free Growth Audit →
           </Button>
 
           <p className="w-full sm:w-fit [font-family:'Outfit',Helvetica] font-medium text-[#ffffff] text-sm text-center tracking-[0] leading-[normal]">
@@ -111,7 +110,13 @@ export const SelectiveIntakeSection = (): JSX.Element => {
             </div>
           </div>
         </div>
-      </footer> 
+      </footer>
+
+      <CalendlyModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        url="https://calendly.com/d/cxvs-r6z-dfg/swiftnine-hk-setup-consultation"
+      />
     </section>
   );
 };
