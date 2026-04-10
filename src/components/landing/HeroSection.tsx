@@ -101,7 +101,7 @@ const HeroSection = () => {
           <Link href={"#testimonials"}>
           <Button
             variant="outline"
-            className="rounded-[16px] px-8 py-6 text-[18px] font-satoshi font-[700] border-border text-foreground hover:bg-secondary"
+            className="rounded-[16px] px-8 py-6 text-[18px] font-satoshi font-[700] bg-black text-white border-white/10 hover:bg-white hover:text-black"
           >
             See The Mechanism
           </Button>
