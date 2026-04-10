@@ -39,7 +39,8 @@ const includes = [
 
 const QuoteSection = () => {
   return (
-    <section className="py-20 relative isolate overflow-x-hidden overflow-y-visible">
+    <section className="py-20 relative overflow-hidden">
+       <Image src={"/footer-left-gradient.svg"} alt="gradient-image" width={473} height={841} className="max-w-full h-auto absolute left-[-410px] top-[-438px]"/>
         {/* <div
         className="pointer-events-none absolute 
         left-0 -translate-x-1/2 
@@ -51,7 +52,7 @@ const QuoteSection = () => {
         blur-[80px] sm:blur-[100px] lg:blur-[123px]"
       />
 
-     
+    
       <div
         className="pointer-events-none absolute 
         right-0 translate-x-1/2 

@@ -54,7 +54,7 @@ const changes = [
         "Discreet tracking that never shows China origin—the single biggest
         reason our clients' chargeback rates drop{" "}
         <span className="text-[#EC4248]">30–40%</span> within the first 60
-        days."
+        days of switching
       </>
     ),
   },
@@ -63,7 +63,7 @@ const changes = [
       <>
         "How we negotiate <span className="text-[#EC4248]">15–30%</span> lower
         COGS than what you're currently paying—because we buy in volume across
-        6,000+ active clients."
+        6,000+ active clients  and pass the leverage directly to you"
       </>
     ),
   },
@@ -74,7 +74,7 @@ const changes = [
           One Slack channel. One partner. Zero vendor management
         </span>
         —ads, creatives, email, sourcing, QC, packing, and shipping all under
-        one roof."
+        one roof all one team, all one invoice.."
       </>
     ),
   },
@@ -89,11 +89,11 @@ const WhatChangesSection = () => {
       <div className="max-w-[1200px] mx-auto xl:px-0 lg:px-4 sm:px-6 md:px-8 px-4 relative">
         {/* Heading */}
         <div className="mb-12 text-left">
-          <h2 className="text-[32px] sm:text-4xl md:text-[44px] font-bold tracking-[-1px] md:tracking-[-2px] leading-[110%] bg-[linear-gradient(91.67deg,#EC4248_2.74%,#FFFFFF_39.01%)] bg-clip-text text-transparent">
-            When you plug into The Unified Pipeline,
-            <br />
-            <span>here's what changes:</span>
-          </h2>
+         <h2 className="text-[32px] pb-4 sm:text-4xl md:text-[44px] font-bold tracking-[-1px] md:tracking-[-2px] leading-[120%] md:leading-[115%] bg-[linear-gradient(91.67deg,#EC4248_2.74%,#FFFFFF_39.01%)] bg-clip-text text-transparent">
+  When you plug into The Unified Pipeline,
+  <br />
+  here's what changes:
+</h2>
         </div>
 
         {/* Cards */}

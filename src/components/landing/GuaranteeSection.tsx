@@ -1,10 +1,13 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
+
 export default function GuaranteeSection() {
   return (
     <section className="relative bg-[url('/background-footer.svg')] bg-cover bg-center flex flex-col items-center gap-[40px] sm:gap-[50px] pb-[32px]">
       {/* Glow Left */}
-    
+   
 
       {/* Content */}
       <div className="flex flex-col items-center gap-6 max-w-[962px] px-4 text-center pt-10">
@@ -42,16 +45,19 @@ export default function GuaranteeSection() {
 
             {/* Icon */}
             <img
-              src="/container1.svg"
+              src="/arrow-button.svg"
               alt=""
               className="relative w-4 h-4 sm:w-auto sm:h-auto"
             />
           </a>
 
           {/* Secondary Button */}
-          <button className="flex-1 sm:flex-none px-6 sm:px-8 py-[14px] sm:py-[16px] rounded-[16px] bg-[#12141D] border border-white/10 text-white/80 font-satoshi font-bold text-[16px] sm:text-[18px]">
+          <Link target="_blank" href={"https://calendly.com/d/cxvs-r6z-dfg/swiftnine-hk-setup-consultation"}>
+           <button className="flex-1 sm:flex-none px-6 sm:px-8 py-[14px] sm:py-[16px] rounded-[16px] bg-[#12141D] border border-white/10 text-white/80 font-satoshi font-bold text-[16px] sm:text-[18px]">
             Chat on WhatsApp
           </button>
+          </Link>
+         
         </div>
 
         {/* Footer Text */}
@@ -66,13 +72,14 @@ export default function GuaranteeSection() {
         </p>
       </div>
       <div className="max-w-[940px] mx-auto">
-        <h3 className="pt-[34px] mb-[40px] md:mb-[80px] font-satoshi md:text-[32px] text-[22px] px-4 font-[700] leading-[110%] text-center text-[#DFE2EB]/50">
+        <h3 className="pt-[34px] mb-[40px] md:mb-[100px] font-satoshi md:text-[32px] text-[22px] px-4 font-[700] leading-[110%] text-center text-[#DFE2EB]/50">
           Every day you stay with a fulfillment partner that can't scale with
           you is a day you're 
           <span className="text-[#EC4248]">leaving revenue on the table.</span>
            Your ads are ready. Your creatives are ready. Is your warehouse?
         </h3>
       </div>
+      <div className="py-20 lg:block hidden"></div>
     </section>
   );
 }

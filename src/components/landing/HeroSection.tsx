@@ -51,7 +51,7 @@ const HeroSection = () => {
         <h1 className="lg:text-[72px] text-[32px] mt-[20px] font-bold leading-[101.1%] tracking-[-2.16px] mb-[16px] text-white/80 font-satoshi">
           The{" "}
           <span className="px-1 lg:text-[72px] text-[32px] font-[900] italic leading-[101.1%] tracking-[-2.16px] bg-[radial-gradient(50%_50%_at_50%_50%,#F86E73_34.13%,#FFFFFF_100%)] bg-clip-text text-transparent font-satoshi">
-            #1 reason
+            #1. reason
           </span>{" "}
           brands
           <br />
@@ -75,10 +75,11 @@ const HeroSection = () => {
             growth cracks under its own weight.
           </p>
         </div>
-        <h4 className="text-white text-[16px] font-[900] font-satoshi mt-[16px]">
+        <div className="flex flex-col items-center">
+  <h4 className="text-white text-[16px] font-[900] font-satoshi mt-[16px]">
           <i>We closed that gap. Permanently.</i>
         </h4>
-        <div className="flex items-center flex-wrap justify-center gap-4 mt-[46px]">
+        <div className="flex items-center flex-wrap justify-center gap-4" style={{marginTop:'62px'}}>
 <Link href="https://calendly.com/d/cxvs-r6z-dfg/swiftnine-hk-setup-consultation" target="_blank" className="flex items-center gap-2">
           <Button className="bg-[#EC4248] text-white font-satoshi hover:bg-primary/90 rounded-[16px] px-8 py-6 text-[18px] font-[700]">
             Get Your Free Quote {""}{" "}
@@ -106,6 +107,8 @@ const HeroSection = () => {
           </Button>
           </Link>
         </div>
+        </div>
+      
         {/* </motion.div> */}
 
         {/* Stats */}

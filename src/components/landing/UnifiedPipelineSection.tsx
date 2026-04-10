@@ -64,10 +64,11 @@ export const UnifiedPipelineSection = () => {
         width={384}
         height={699}
       />
+      <div className="absolute left-1/2 max-[540px]:hidden top-[20%] -translate-x-1/2 w-[90%] sm:w-[80%] md:w-[70%] lg:w-[60%] h-[200px] sm:h-[250px] md:h-[250px] rounded-full bg-[#EC4248]/40 blur-[120px] pointer-events-none"></div>
       <div className="relative max-w-[1200px] mx-auto flex flex-col items-center gap-[50px] px-[20px] sm:px-8 md:px-[32px] lg:px-0 py-[30px] sm:py-[70px]">
         {/* 🔥 Background Gradient */}
 
-        <div className="absolute left-1/2 max-[540px]:hidden top-[120px] -translate-x-1/2 w-[90%] sm:w-[80%] md:w-[70%] lg:w-[60%] h-[200px] sm:h-[250px] md:h-[250px] rounded-full bg-[#EC4248]/40 blur-[120px] pointer-events-none"></div>
+        
 
         {/* 🔹 Top Content */}
         <div className="flex flex-col items-center gap-4 max-w-[884px] w-full text-center">
@@ -99,9 +100,7 @@ export const UnifiedPipelineSection = () => {
             </span>
             <br />
             <br />
-            That means when your media buyer sees a creative starting to ramp
-            before it even hits scale our warehouse team is already pre-staging
-            inventory.
+           That means when your media buyer sees a creative starting to ramp before it even hits scale  our warehouse team is already pre-staging inventory, allocating packing staff, and clearing express shipping lanes.
             <br />
             <br />
             <span className="text-white font-medium">
@@ -144,9 +143,9 @@ export const UnifiedPipelineSection = () => {
 
           {/* 🔥 Center Text (FIXED) */}
           <div className=" lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none px-6">
-            <span className="block -rotate-0 lg:-rotate-90 font-satoshi font-black text-2xl bg-[linear-gradient(168deg,#EC4248_0%,#FFF_100%)] bg-clip-text text-transparent whitespace-nowrap">
-              Real-Time Signal
-            </span>
+            <span className="block -rotate-0 lg:-rotate-90 font-satoshi font-black text-2xl bg-[linear-gradient(92deg,#EC4248_21.17%,#FFF_71.2%)] bg-clip-text text-transparent whitespace-nowrap">
+  Real-Time Signal
+</span>
           </div>
 
           {/* 🔸 Right Card */}

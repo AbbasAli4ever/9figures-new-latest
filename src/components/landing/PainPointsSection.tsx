@@ -15,7 +15,7 @@ import { Card, CardContent } from "../ui/card";
 const rowOne = [
   {
     id: 1,
-    image: "/card-1.svg",
+    image: "/frame-1.svg",
     width: 207,
     height: 203,
     head: "The Logistics Trap and Customer Backlash",
@@ -35,8 +35,8 @@ const rowOne = [
 
 const PainPointsSection = () => {
   return (
-    <section className="sm:py-[70px] py-[24px] relative">
-      <div className="mx-auto px-[20px] max-w-[1140px]">
+    <section className=" relative">
+      <div className="mx-auto px-[20px] max-w-[1140px] sm:py-[70px] py-[24px]">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -92,26 +92,26 @@ const PainPointsSection = () => {
                   key={index}
                   className="relative bg-[#1d1c20] py-[20px] lg:px-[32px] md:px-[18px] px-5 rounded-2xl sm:rounded-3xl overflow-hidden backdrop-blur-[58px] backdrop-brightness-[100%] [-webkit-backdrop-filter:blur(58px)_brightness(100%)] border-0"
                 >
+                  <Image
+                    className="hidden lg:block absolute right-0 bottom-[10px] w-[850px] h-[362px] pointer-events-none"
+                    alt="gradient"
+                    src="left-gradient-card-1.svg"
+                    width={800}
+                    height={600}
+                  />
+                  <Image
+                    className="hidden lg:block absolute top-[142px] left-[271px] w-[850px] h-[362px] pointer-events-none"
+                    alt="gradient"
+                    src="/rectangle.svg"
+                    width={700}
+                    height={600}
+                  />
                   <div className=" max-[540px]:block hidden absolute top-[100%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80.818px] h-[416.821px] rotate-[-94.595deg] bg-[linear-gradient(180deg,rgba(255,255,255,0.30)_10.91%,rgba(208,50,50,0.60)_81.25%,rgba(208,50,50,0.12)_100%)] blur-[34.588px] z-0"></div>
                   <CardContent
                     style={{ padding: "0" }}
-                    className="relative flex flex-col lg:flex-row gap-4 justify-between items-start lg:items-center lg:h-[245px]"
+                    className="relative overflow-hidden flex flex-col lg:flex-row gap-4 justify-between items-start lg:items-center lg:h-[245px]"
                   >
                     {/* Decorative bg — desktop only */}
-                    <Image
-                      className="hidden lg:block absolute top-[142px] left-[-257px] w-[850px] h-[362px] pointer-events-none"
-                      alt=""
-                      src="/rectangle-5.svg"
-                      width={800}
-                      height={600}
-                    />
-                    <Image
-                      className="hidden lg:block absolute top-[152px] left-[271px] w-[850px] h-[362px] pointer-events-none"
-                      alt=""
-                      src="/rectangle.svg"
-                      width={700}
-                      height={600}
-                    />
 
                     {/* ✅ Image (FIXED SIZE) */}
                     <div className="shrink-0 flex justify-center items-center">
@@ -285,12 +285,10 @@ const PainPointsSection = () => {
             LTV.
           </p>
           <p className="text-[14px] font-normal font-satoshi text-[#D9D9D9]">
-            Your media buyer launches a winning creative. Orders spike 3x
-            overnight. But your warehouse didn't get the memo. They don't have
-            inventory pre-staged. They don't have staff allocated. By the time
-            they catch up, your shipping times have blown past your delivery
-            promise and the damage is done. Chargebacks. 1-star reviews. Dead
-            LTV.
+            and here's what makes it even more painful: you can't solve this by
+            finding a "better" 3PL. Because every 3PL on the planet has the same
+            structural problem — they only see the order after it lands. They're
+            always reacting. Never anticipating.
           </p>
         </div>
       </div>
