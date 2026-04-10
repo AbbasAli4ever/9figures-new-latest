@@ -25,17 +25,76 @@ const steps = [
     description:
       "Orders are packed in your custom branding with your inserts, your colors, your thank you card. Everything ships the same day it hits our system. Your brand experience — from ad click to customer doorstep — is airtight.",
   },
+   {
+    number: "05",
+    title: "Express Air Freight Discreet Tracking",
+    description:
+      "Parcels hit Shanghai airport within 24 hours on premium express lines. Tracking numbers activate immediately and never show China origin. Your customer sees a clean , professional delivery flow from start to finish. ",
+  },
+   {
+    number: "06",
+    title: "Customer Gets Wowed",
+    description:
+      "A beautifully  branded package arrives at their door. No poly bags. No Chinese labels. No \"Shipped from Shenzhen\" Just your brand, delivered exactly the way you designed it. The kind of unboxing experience that turns buyers into repeat customers and gets posted on Instagram. ",
+  },
 ];
 export default function HowItWorks() {
   const sliderRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const handleScroll = () => {
-    if (!sliderRef.current) return;
-    const { scrollLeft, scrollWidth, clientWidth } = sliderRef.current;
-    if (scrollWidth === clientWidth) return;
-    const scrollPercent = (scrollLeft / (scrollWidth - clientWidth)) * 100;
-    setScrollProgress(scrollPercent);
+  if (!sliderRef.current) return;
+
+  const slider = sliderRef.current;
+  const card = slider.children[0] as HTMLElement;
+
+  if (!card) return;
+
+  const cardWidth = card.offsetWidth + 24; // 24 = gap-6
+  const index = Math.round(slider.scrollLeft / cardWidth);
+
+  const total = steps.length;
+
+  const progress = ((index + 1) / total) * 100;
+
+  setScrollProgress(progress);
+};
+  useEffect(() => {
+  const slider = sliderRef.current;
+  if (!slider) return;
+
+  let isDown = false;
+  let startX: number;
+  let scrollLeft: number;
+
+  const handleMouseDown = (e: MouseEvent) => {
+    isDown = true;
+    startX = e.pageX - slider.offsetLeft;
+    scrollLeft = slider.scrollLeft;
   };
+
+  const handleMouseLeave = () => (isDown = false);
+  const handleMouseUp = () => (isDown = false);
+
+  const handleMouseMove = (e: MouseEvent) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - slider.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    slider.scrollLeft = scrollLeft - walk;
+  };
+
+  slider.addEventListener("mousedown", handleMouseDown);
+  slider.addEventListener("mouseleave", handleMouseLeave);
+  slider.addEventListener("mouseup", handleMouseUp);
+  slider.addEventListener("mousemove", handleMouseMove);
+
+  return () => {
+    slider.removeEventListener("mousedown", handleMouseDown);
+    slider.removeEventListener("mouseleave", handleMouseLeave);
+    slider.removeEventListener("mouseup", handleMouseUp);
+    slider.removeEventListener("mousemove", handleMouseMove);
+  };
+}, []);
   useEffect(() => {
     const slider = sliderRef.current;
     if (slider) {
@@ -101,7 +160,7 @@ export default function HowItWorks() {
                   {step.number}
                 </div>
                 {/* Title */}
-                <h3 className="font-satoshi font-bold text-[24px] leading-[28px] text-[#E0E6FA] mb-4 mt-8">
+                <h3 className="font-satoshi font-bold text-[24px] leading-[28px] text-[#E0E6FA] mb-3 mt-4">
                   {step.title}
                 </h3>
                 {/* Description */}
