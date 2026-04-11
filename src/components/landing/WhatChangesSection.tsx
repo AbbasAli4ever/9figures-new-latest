@@ -82,7 +82,7 @@ const changes = [
 
 const WhatChangesSection = () => {
   return (
-    <section className="max-[540px]:pb-0 pb-20 relative overflow-hidden">
+    <section className="max-[540px]:pb-0 py-20 relative overflow-hidden">
       {/* Background Gradient */}
       <div className="absolute max-[54px]:block hidden inset-0 bg-gradient-to-b from-transparent via-[#EC4248]/5 to-transparent pointer-events-none" />
 
