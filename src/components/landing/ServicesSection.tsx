@@ -74,12 +74,13 @@ export default function ServicesSection() {
       <div
         className="absolute 
 left-1/2 -translate-x-1/2 
-bottom-30 sm:bottom-[10px] lg:bottom-[1px] 
+top-[50%]
 w-[90%] sm:w-[700px] xl:w-[1000px] 
-h-[120px] sm:h-[200px] xl:h-[289px] 
+h-[120px] sm:h-[200px] xl:h-[200px] 
 rounded-full 
 bg-[rgba(236,66,72,0.40)] blur-[80px] sm:blur-[100px] lg:blur-[123px]"
       ></div>
+      
       <div className="max-w-[1200px] mx-auto flex flex-col gap-[40px] sm:gap-[50px]">
         {/* Header */}
         <div className="flex flex-col gap-4">

@@ -93,12 +93,13 @@ const PainPointsSection = () => {
                   className="relative bg-[#1d1c20] py-[20px] lg:px-[32px] md:px-[18px] px-5 rounded-2xl sm:rounded-3xl overflow-hidden backdrop-blur-[58px] backdrop-brightness-[100%] [-webkit-backdrop-filter:blur(58px)_brightness(100%)] border-0"
                 >
                   <Image
-                    className="hidden lg:block absolute right-0 bottom-[10px] w-[850px] h-[362px] pointer-events-none"
+                    className="hidden lg:block absolute right-0 bottom-[-24px] w-[850px] h-[362px] pointer-events-none"
                     alt="gradient"
                     src="left-gradient-card-1.svg"
                     width={800}
                     height={600}
                   />
+                  
                   <Image
                     className="hidden lg:block absolute top-[142px] left-[271px] w-[850px] h-[362px] pointer-events-none"
                     alt="gradient"

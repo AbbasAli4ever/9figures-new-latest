@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+
 const steps = [
   {
     number: "01",
@@ -36,52 +37,66 @@ const steps = [
     number: "06",
     title: "Customer Gets Wowed",
     description:
-      "A beautifully  branded package arrives at their door. No poly bags. No Chinese labels. No \"Shipped from Shenzhen\" Just your brand, delivered exactly the way you designed it. The kind of unboxing experience that turns buyers into repeat customers and gets posted on Instagram. ",
+      'A beautifully  branded package arrives at their door. No poly bags. No Chinese labels. No "Shipped from Shenzhen" Just your brand, delivered exactly the way you designed it. The kind of unboxing experience that turns buyers into repeat customers and gets posted on Instagram. ',
   },
+  
 ];
 
 export default function HowItWorks() {
   const [scrollProgress, setScrollProgress] = useState(0);
-  const total = steps.length;
 
   return (
     <section className="sm:py-[70px] py-[24px] px-5 max-w-[1440px] relative mx-auto flex flex-col items-center">
       <div className="absolute left-1/2 block sm:top-[280px] top-[120px] -translate-x-1/2 w-[90%] sm:w-[80%] md:w-[70%] lg:w-[1000px] h-[200px] sm:h-[250px] md:h-[280px] rounded-full bg-[#EC4248]/40 blur-[120px] pointer-events-none"></div>
-      
+
       <div className="flex flex-col items-center text-center sm:mb-[60px] mb-[0px] max-w-[800px]">
-        {/* Pill Badge */}
         <div className="px-4 py-1 rounded-[99px] border border-[#EC42484D] bg-[#EC42481A] backdrop-blur-[5px] font-satoshi font-medium text-[14px] leading-[140%] text-[#EC4248] capitalize flex items-center justify-center mb-6">
           Here's Exactly How It Works:
         </div>
-        {/* Title */}
+
         <h2 className="font-satoshi font-[900] sm:text-[44px] text-[32px] leading-[110%] tracking-[-0.02em] text-center align-middle bg-[linear-gradient(92.02deg,#EC4248_0.4%,#FFFFFF_65.02%,#FBDCDD_10.02%)] bg-clip-text text-transparent mb-5 whitespace-pre-line">
-          Here's exactly <br className="sm:block hidden"/>
+          Here's exactly <br className="sm:block hidden" />
           How it works:
         </h2>
-        {/* Subtitle */}
+
         <p className="font-satoshi font-normal text-[16px] leading-[160%] text-[#ADADAD] text-center whitespace-pre-line">
-          One integrated system. Every growth lever connected. <br className="sm:block hidden"/>
+          One integrated system. Every growth lever connected.{" "}
+          <br className="sm:block hidden" />
           72-hour creative cycles. This is what scaling actually looks like.
         </p>
       </div>
+
       <div className="w-full relative">
         <Swiper
+          onSwiper={(swiper) => {
+            const totalSlides = swiper.slides.length;
+            const slidesPerView = Number(swiper.params.slidesPerView);
+
+            const progress = (slidesPerView / totalSlides) * 100;
+            setScrollProgress(progress);
+          }}
           onSlideChange={(swiper) => {
-            const progress = ((swiper.realIndex + 1) / total) * 100;
+            const totalSlides = swiper.slides.length;
+            const slidesPerView = Number(swiper.params.slidesPerView);
+
+            const progress =
+              ((swiper.activeIndex + slidesPerView) / totalSlides) * 100;
+
             setScrollProgress(progress);
           }}
           slidesPerView={1}
           spaceBetween={24}
           grabCursor
-          centeredSlides
+          centeredSlides={false}
           breakpoints={{
-            640: { slidesPerView: 1.5 },
-            768: { slidesPerView: 1.8 },
-            1024: { slidesPerView: 3.4 },
-            1280: { slidesPerView: 3.9 },
+            540: { slidesPerView: 1.5 },
+            767: { slidesPerView: 2 },
+            900: { slidesPerView: 2.5 },
+            1140: { slidesPerView: 3.3 },
+            1390: { slidesPerView: 4 },
           }}
           className="py-10 min-h-[337px] pt-[20px] main-slider"
-          style={{minHeight:"280px", paddingTop:"20px"}}
+          style={{ minHeight: "280px", paddingTop: "20px" }}
         >
           {steps.map((step) => (
             <SwiperSlide key={step.number} className="!h-auto">
@@ -94,7 +109,6 @@ export default function HowItWorks() {
                   left: "22px",
                 }}
               >
-                {/* Ellipse placed as sibling BEHIND the card for backdrop-blur to work */}
                 <div
                   className="absolute w-[103px] h-[103px] bg-[#EC4248] opacity-80 rounded-full z-0 transition-transform duration-500 group-hover:scale-110"
                   style={{
@@ -104,17 +118,16 @@ export default function HowItWorks() {
                       "inset 0px 64px 134px 0px #D032321A, inset -40px -55px 54px 0px #EC42481A",
                   }}
                 />
-                {/* The actual Card with glass blur effect */}
+
                 <div className="w-full h-full rounded-[20px] p-4 border border-[#55464a] bg-gradient-to-b from-[#EC4248]/20 to-white/5 relative z-10 backdrop-blur-[10px] flex flex-col snap-center">
-                  {/* Index Number */}
                   <div className="absolute top-[5px] right-4 z-20 font-satoshi font-bold text-[40px] leading-[121%] tracking-[-0.09em] text-center text-white">
                     {step.number}
                   </div>
-                  {/* Title */}
+
                   <h3 className="font-satoshi font-bold text-[24px] leading-[28px] text-[#E0E6FA] mb-3 mt-4">
                     {step.title}
                   </h3>
-                  {/* Description */}
+
                   <p className="font-satoshi font-normal text-[14px] leading-[160%] text-[#ADADAD]">
                     {step.description}
                   </p>
@@ -124,7 +137,6 @@ export default function HowItWorks() {
           ))}
         </Swiper>
 
-        {/* Progress Bar Container */}
         <div className="w-full h-[2px] bg-[#1a1a1a] mt-10 rounded-[2px] relative overflow-hidden">
           <div
             className="absolute top-0 left-0 h-full bg-[#EC4248] transition-all duration-300 shadow-[0_0_10px_rgba(236,66,72,0.5)]"
@@ -132,6 +144,7 @@ export default function HowItWorks() {
           />
         </div>
       </div>
+
       <style jsx global>{`
         .no-scrollbar::-webkit-scrollbar {
           display: none;

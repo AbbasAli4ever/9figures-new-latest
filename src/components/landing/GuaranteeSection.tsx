@@ -32,33 +32,43 @@ export default function GuaranteeSection() {
       {/* Buttons */}
       <div className="flex flex-col items-center gap-6 w-full">
         {/* Button Row */}
-        <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto px-4 sm:px-0">
-          {/* Primary Button */}
-          <a href="https://calendly.com/d/cxvs-r6z-dfg/swiftnine-hk-setup-consultation" target="_blank" rel="noopener noreferrer" className="relative flex-1 sm:flex-none px-6 sm:px-8 py-[14px] sm:py-[17px] rounded-[16px] bg-[#EC4248]/50 flex items-center justify-center gap-2 overflow-hidden">
-            {/* Shadow Layer */}
-            <span className="absolute inset-0 bg-[#EC4248] rounded-[16px] shadow-[0px_8px_10px_-6px_rgba(236,66,72,0.3),0px_20px_25px_-5px_rgba(236,66,72,0.3)]" />
+     <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 w-full sm:w-auto px-4 sm:px-0">
+  
+  {/* Primary Button */}
+  <Link
+    href="https://calendly.com/d/cxvs-r6z-dfg/swiftnine-hk-setup-consultation"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="relative w-full sm:w-auto px-6 sm:px-8 py-[14px] sm:py-[17px] rounded-[16px] bg-[#EC4248]/50 flex items-center justify-center gap-2 overflow-hidden"
+  >
+    {/* Shadow Layer */}
+    <span className="absolute inset-0 bg-[#EC4248] rounded-[16px] shadow-[0px_8px_10px_-6px_rgba(236,66,72,0.3),0px_20px_25px_-5px_rgba(236,66,72,0.3)]" />
 
-            {/* Text */}
-            <span className="relative text-white/80 font-satoshi font-bold text-[16px] sm:text-[18px]">
-              Get Your Free Quote
-            </span>
+    {/* Text */}
+    <span className="relative text-white/80 font-satoshi font-bold text-[16px] sm:text-[18px]">
+      Get Your Free Quote
+    </span>
 
-            {/* Icon */}
-            <img
-              src="/arrow-button.svg"
-              alt=""
-              className="relative w-4 h-4 sm:w-auto sm:h-auto"
-            />
-          </a>
+    {/* Icon */}
+    <img
+      src="/arrow-button.svg"
+      alt=""
+      className="relative w-4 h-4 sm:w-auto sm:h-auto"
+    />
+  </Link>
 
-          {/* Secondary Button */}
-          <Link target="_blank" href={"https://calendly.com/d/cxvs-r6z-dfg/swiftnine-hk-setup-consultation"}>
-           <button className="flex-1 sm:flex-none px-6 sm:px-8 py-[14px] sm:py-[16px] rounded-[16px] bg-[#12141D] border border-white/10 text-white/80 font-satoshi font-bold text-[16px] sm:text-[18px]">
-            Chat on WhatsApp
-          </button>
-          </Link>
-         
-        </div>
+  {/* Secondary Button */}
+  <Link
+    target="_blank"
+    href="https://calendly.com/d/cxvs-r6z-dfg/swiftnine-hk-setup-consultation"
+    className="w-full sm:w-auto"
+  >
+    <button className="w-full px-6 sm:px-8 py-[14px] sm:py-[16px] rounded-[16px] bg-[#12141D] border border-white/10 text-white/80 font-satoshi font-bold text-[16px] sm:text-[18px]">
+      Chat on WhatsApp
+    </button>
+  </Link>
+
+</div>
 
         {/* Footer Text */}
         <p className="text-center text-[12px] leading-[160%] px-4">
