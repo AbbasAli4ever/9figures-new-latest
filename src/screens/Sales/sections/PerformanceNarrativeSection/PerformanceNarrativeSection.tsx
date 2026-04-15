@@ -725,7 +725,7 @@ export const PerformanceNarrativeSection = (): JSX.Element => {
       </div>
 
       {/* ── 7. Founder quote ── */}
-      <div className="flex flex-col lg:flex-row items-center xl:items-start pt-10 xl:pt-[70px] pb-0 px-0 relative self-stretch w-full flex-[0_0_auto]">
+      {/* <div className="flex flex-col lg:flex-row items-center xl:items-start pt-10 xl:pt-[70px] pb-0 px-0 relative self-stretch w-full flex-[0_0_auto]">
         <div className="relative w-full lg:w-[640px] xl:h-[562px] xl:shrink-0">
           <img
             className="w-full xl:absolute xl:top-0 xl:left-0 xl:w-[640px] xl:h-[562px] object-cover"
@@ -767,9 +767,9 @@ export const PerformanceNarrativeSection = (): JSX.Element => {
         </div>
       </div>
 
-      {/* ── 8. Bottom stats row ── */}
+      
       <div ref={stats2Ref} className="pt-0 pb-10 xl:pb-[70px] px-4 sm:px-12 xl:px-[156px] grid grid-cols-2 xl:flex xl:flex-row items-start justify-center gap-6 xl:gap-[50px] relative self-stretch w-full flex-[0_0_auto]">
-        {/* 8+ Years */}
+        
         <div className="flex flex-col items-center gap-2 relative flex-1 self-stretch grow rounded-[30px]">
           <div className="inline-flex items-center relative flex-[0_0_auto]">
             <NumberFlow
@@ -788,7 +788,7 @@ export const PerformanceNarrativeSection = (): JSX.Element => {
 
         <div className="hidden xl:block relative w-px h-[79px] bg-gray-800" />
 
-        {/* 5+ brands */}
+        
         <div className="flex flex-col items-center gap-2 relative flex-1 self-stretch grow rounded-[30px]">
           <div className="inline-flex items-center relative flex-[0_0_auto]">
             <NumberFlow
@@ -807,7 +807,7 @@ export const PerformanceNarrativeSection = (): JSX.Element => {
 
         <div className="hidden xl:block relative w-px h-[79px] bg-gray-800" />
 
-        {/* 10+ team */}
+       
         <div className="flex flex-col items-center gap-2 relative flex-1 self-stretch grow rounded-[30px]">
           <div className="inline-flex items-center relative flex-[0_0_auto]">
             <NumberFlow
@@ -823,7 +823,7 @@ export const PerformanceNarrativeSection = (): JSX.Element => {
 
         <div className="hidden xl:block relative w-px h-[79px] bg-gray-800" />
 
-        {/* 3 Hubs */}
+       
         <div className="flex flex-col items-center gap-2 relative flex-1 self-stretch grow rounded-[30px]">
           <div className="inline-flex items-center relative flex-[0_0_auto]">
             <NumberFlow
@@ -838,7 +838,7 @@ export const PerformanceNarrativeSection = (): JSX.Element => {
             Lahore · Dubai · Hong Kong
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* ── 9. Why Us / Operators ── */}
       <div className="flex flex-col w-full items-center gap-8 xl:gap-12 px-4 sm:px-12 xl:px-[156px] py-10 xl:py-[72px] relative flex-[0_0_auto]">
